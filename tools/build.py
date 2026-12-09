@@ -143,6 +143,15 @@ NEWS_IMG = {
  31: ['gallery_gen/f1d75e38f9621f50dcb73c713c058bcc_fit.jpg','gallery_gen/369a40d5237528f21315b8e028715e76_fit.jpg'],
  33: ['gallery_gen/159d5c835e52ee7d10c470a9d44503fc_fit.png'],
 }
+LINKS = [  # «Полезные ссылки» со старого сайта: логотип, kk-ссылка, ru-ссылка, подпись
+ ('gallery_gen/5112c0771bd39e4cbc458e24e2d8bf48_fit.png', 'https://egov.kz/cms/kk', 'https://egov.kz/cms/ru', 'egov.kz'),
+ ('gallery_gen/72f4f4faf51851f4f5981fd1ab24c480_fit.png', 'https://adilet.zan.kz/kaz/', 'https://adilet.zan.kz/rus/', 'adilet.zan.kz'),
+ ('gallery_gen/daab7963b63da0c7e1f3f63fe9bf4f51_fit.jpg', 'https://fms.kz/kz/', 'https://fms.kz/', 'fms.kz'),
+ ('gallery/zdravunion-removebg-preview-ts1686716610.png', 'https://zdravunion.kz/', 'https://zdravunion.kz/', 'zdravunion.kz'),
+ ('gallery_gen/d7b948f71cb9748586f74804eb84532a_fit.png', 'https://www.enbek.kz/kk', 'https://www.enbek.kz/ru', 'enbek.kz'),
+ ('gallery_gen/c257aee79af3b2837c5fa452467288bf_fit.png', 'https://nazarbayev.kz/', 'https://nazarbayev.kz/', 'nazarbayev.kz'),
+ ('gallery_gen/f3872db66e727348889d46a8c9a49166_fit.png', 'https://www.akorda.kz/kz', 'https://www.akorda.kz/ru', 'akorda.kz'),
+]
 GIS_FIRM = 'https://2gis.kz/taraz/firm/70000001054807722'
 GIS_ROUTE = 'https://2gis.kz/taraz/directions/points/%7C71.41495%2C42.877846%3B70000001054807722'
 GIS_WIDGET = 'https://widgets.2gis.com/widget?type=firmsonmap&amp;options=%7B%22pos%22%3A%7B%22lat%22%3A42.877846%2C%22lon%22%3A71.41495%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22taraz%22%7D%2C%22org%22%3A%2270000001054807722%22%7D'
@@ -255,6 +264,14 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
   </div>
   <div class="wrap bottom"><span>© 1996–2026 {t['org']}</span><span class="soc">{''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)}</span></div>
 </footer>'''
+    slides = ''.join(f'<a class="lk" href="{(k if lang == "kk" else r)}" target="_blank" rel="noopener"><span class="lk-logo"><img src="{zimg(img)}" alt="{cap_}" loading="lazy"></span><span class="lk-cap">{cap_} ↗</span></a>' for img, k, r, cap_ in LINKS)
+    prev_l, next_l = ('Алдыңғы', 'Келесі') if lang == 'kk' else ('Назад', 'Вперёд')
+    linksblock = f'''<section class="links-sec" aria-label="{t['useful']}"><div class="wrap">
+  <div class="map-head"><h2 class="h2" style="font-size:32px">{t['useful']}</h2>
+  <div class="car-nav"><button type="button" class="car-btn" data-car="-1" aria-label="{prev_l}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="car-btn" data-car="1" aria-label="{next_l}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="car" id="car" tabindex="0">{slides}</div>
+  <div class="car-dots" aria-hidden="true"></div>
+</div></section>'''
     mapblock = f'''<section class="map-sec"><div class="wrap">
   <div class="map-head"><div><h2 class="h2" style="font-size:32px">{t['find']}</h2><p class="muted" style="margin-top:6px">{t['address']} · <a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
   <div class="btns"><a class="btn" href="{GIS_FIRM}" target="_blank" rel="noopener">{t['open2gis']}</a><a class="btn ghost" href="{GIS_ROUTE}" target="_blank" rel="noopener">{t['route2gis']} ›</a></div></div>
@@ -272,7 +289,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=7">
+<link rel="stylesheet" href="{root}assets/style.css?v=8">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
@@ -290,9 +307,10 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <main id="main">
 {body}
 </main>
+{linksblock}
 {mapblock}
 {foot}
-<script src="{root}assets/app.js?v=7"></script>
+<script src="{root}assets/app.js?v=8"></script>
 </body>
 </html>'''
 

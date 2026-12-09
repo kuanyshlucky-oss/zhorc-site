@@ -26,3 +26,22 @@
     var st=en.target;st.classList.add('in');var b=st.querySelector('[data-count]');if(b)setTimeout(function(){run(b)},120);io.unobserve(st);});},{threshold:.4});
   document.querySelectorAll('.stat').forEach(function(s){io.observe(s)});
 })();
+/* Карусель «Полезные ссылки»: кнопки, точки, автопрокрутка (пауза при наведении) */
+(function(){
+  var car=document.getElementById('car');if(!car)return;
+  var items=car.children,dots=document.querySelector('.car-dots'),reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step(){return items[0].getBoundingClientRect().width+20;}
+  function pages(){return Math.max(1,Math.round((car.scrollWidth-car.clientWidth)/step())+1);}
+  function idx(){return Math.round(car.scrollLeft/step());}
+  function drawDots(){var n=pages(),h='';for(var i=0;i<n;i++)h+='<i'+(i===idx()?' class="on"':'')+'></i>';dots.innerHTML=h;}
+  function go(d){var max=car.scrollWidth-car.clientWidth;
+    if(d>0&&car.scrollLeft>=max-4)car.scrollTo({left:0});else if(d<0&&car.scrollLeft<=4)car.scrollTo({left:max});
+    else car.scrollBy({left:d*step()});}
+  document.querySelectorAll('[data-car]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.car);});});
+  car.addEventListener('scroll',function(){clearTimeout(car._t);car._t=setTimeout(drawDots,80);});
+  window.addEventListener('resize',drawDots);drawDots();
+  if(reduce)return;
+  var paused=false;['mouseenter','focusin','touchstart'].forEach(function(e){car.addEventListener(e,function(){paused=true;});});
+  ['mouseleave','focusout'].forEach(function(e){car.addEventListener(e,function(){paused=false;});});
+  setInterval(function(){if(!paused&&!document.hidden)go(1);},3500);
+})();
