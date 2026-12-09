@@ -291,7 +291,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=12">
+<link rel="stylesheet" href="{root}assets/style.css?v=13">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
@@ -613,7 +613,15 @@ def build(lang):
 
     # media
     vids = ''.join(f'<li><span class="nofile"><span class="ico" aria-hidden="true">▶</span><span class="t">{esc(v)}</span></span></li>' for v in VIDEOS)
-    soc = ''.join(f'<a class="card soft-card" href="{u}" target="_blank" rel="noopener"><h3>{n}</h3><span class="more">{u.replace("https://", "")} ›</span></a>' for n, u in SOCIAL)
+    SOC_ICON = {
+        'Instagram': ('#E1306C', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>'),
+        'Facebook': ('#1877F2', '<svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>'),
+        'YouTube': ('#FF0000', '<svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 8v8l7-4z"/></svg>'),
+    }
+    soc_sub = {'kk': {'Instagram': 'Фото және жаңалықтар', 'Facebook': 'Жаңалықтар мен хабарландырулар', 'YouTube': 'Біздің бейнеарна'},
+               'ru': {'Instagram': 'Фото и новости', 'Facebook': 'Новости и объявления', 'YouTube': 'Наш видеоканал'}}[lang]
+    go = 'Өту' if lang == 'kk' else 'Перейти'
+    soc = ''.join(f'<a class="card soft-card soc-card" href="{u}" target="_blank" rel="noopener"><span class="soc-ico" style="background:{SOC_ICON[n][0]}" aria-hidden="true">{SOC_ICON[n][1]}</span><h3>{n}</h3><p>{soc_sub[n]}</p><span class="btn small">{go} ↗</span></a>' for n, u in SOCIAL)
     files['media'] = (t['media'], page_head(lang, t['media_h'], t['media_l']) +
         f'<div class="wrap" style="padding:56px 24px 0"><div class="grid">{soc}</div></div>'
         f'<div class="wrap" style="padding:56px 24px 96px"><h2 class="h2" style="font-size:30px;margin-bottom:20px">{t["videos"]}</h2><ul class="doc-list">{vids}</ul></div>')

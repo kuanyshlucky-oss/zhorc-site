@@ -256,3 +256,9 @@ html.a11y .section.dark{background:#000}
 .brand-logo{height:36px;width:auto;display:block;mix-blend-mode:multiply;flex:none}
 .brand-logo{height:52px}
 @media (max-width:700px){.brand-logo{height:44px}}
+.soc-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;overflow:hidden}
+.soc-card p{margin:0 0 14px;color:var(--secondary,#6E6E73)}
+.soc-ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:10px}
+.soc-ico svg{width:28px;height:28px}
+.btn.small{padding:9px 18px;font-size:15px;margin-top:auto}
+.soc-card:hover .btn.small{filter:brightness(1.08)}
