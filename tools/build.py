@@ -289,19 +289,19 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=8">
+<link rel="stylesheet" href="{root}assets/style.css?v=9">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
 <a class="skip" href="#main">{t['skip']}</a>
-<div class="topbar"><div class="wrap">
-  <span>{t['official']}</span>
-  <div class="topbar-tools"><button class="a11y-btn" type="button" data-a11y aria-pressed="false">{ICON['eye']}{t['a11y']}</button><span class="lang">{lang_sw}</span></div>
-</div></div>
 <header class="header"><nav class="wrap nav" aria-label="{t['menu']}">
   <a class="brand" href="{h('index')}"><span class="brand-mark" aria-hidden="true">Ж</span>{t['short']}</a>
   {menu}
-  <a class="nav-phone" href="tel:{PHONE_TEL}">{PHONE}</a>
+  <div class="nav-tools">
+    <a class="nav-phone" href="tel:{PHONE_TEL}">{PHONE}</a>
+    <button class="icon-btn" type="button" data-a11y aria-pressed="false" aria-label="{t['a11y']}" title="{t['a11y']}">{ICON['eye']}</button>
+    <span class="seg" role="group" aria-label="Тіл / Язык">{lang_sw}</span>
+  </div>
   <button class="burger" type="button" data-burger aria-controls="menu" aria-expanded="false" aria-label="{t['menu']}">{ICON['burger']}</button>
 </nav></header>
 <main id="main">

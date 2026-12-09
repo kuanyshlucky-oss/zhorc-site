@@ -237,3 +237,16 @@ html.a11y .section.dark{background:#000}
 .car-dots i.on{width:22px;background:var(--ink)}
 @media (max-width:700px){.lk{flex-basis:70%}}
 @media (prefers-reduced-motion:reduce){.car{scroll-behavior:auto}.lk-logo{transition:none}}
+
+/* шапка: язык и версия для слабовидящих справа */
+.nav-tools{display:flex;align-items:center;gap:10px}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.icon-btn:hover{background:#E8E8ED}
+.icon-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.icon-btn svg{width:18px;height:18px}
+.seg{display:inline-flex;background:var(--soft);border-radius:980px;padding:3px;font-size:13px;font-weight:600}
+.seg a,.seg span{display:block;padding:6px 12px;border-radius:980px;line-height:1.2;min-width:44px;text-align:center}
+.seg a{color:var(--ink2)}
+.seg a:hover{color:var(--ink);text-decoration:none}
+.seg span{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (max-width:1020px){.nav-tools{margin-left:auto}.nav{gap:8px}}
