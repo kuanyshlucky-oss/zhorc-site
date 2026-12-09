@@ -203,3 +203,7 @@ html.a11y .section.dark{background:#000}
 .hero-pic{aspect-ratio:16/9}
 .hero-pic img{object-position:center 88%}
 @media (max-width:700px){.hero-pic{aspect-ratio:4/3}.hero-pic img{object-position:center 92%}}
+/* фото коллектива: срезаем деревья сверху, люди крупнее */
+.hero-pic{aspect-ratio:3/1}
+.hero-pic img{object-position:center 100%}
+@media (max-width:700px){.hero-pic{aspect-ratio:2/1}.hero-pic img{object-position:center 100%}}
