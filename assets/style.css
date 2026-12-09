@@ -254,3 +254,5 @@ html.a11y .section.dark{background:#000}
 .a11y-link svg{width:16px;height:16px}
 .a11y-link:hover{color:var(--accent,#0066CC)}
 .brand-logo{height:36px;width:auto;display:block;mix-blend-mode:multiply;flex:none}
+.brand-logo{height:52px}
+@media (max-width:700px){.brand-logo{height:44px}}
