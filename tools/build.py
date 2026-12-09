@@ -262,7 +262,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
     <div><b>{t['centre']}</b><a href="{h('about')}">{t['about']}</a><a href="{h('documents')}">{t['corp']}</a><a href="{h('anticorruption')}">{t['anti']}</a><a href="{h('procurement')}">{t['proc']}</a><a href="{h('media')}">{t['media']}</a></div>
     <div><b>{t['useful']}</b>{''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in USEFUL)}</div>
   </div>
-  <div class="wrap bottom"><span>© 1996–2026 {t['org']}</span><span class="soc">{''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)}</span></div>
+  <div class="wrap bottom"><span>© 1996–2026 {t['org']}</span><button class="a11y-link" type="button" data-a11y aria-pressed="false">{ICON['eye']} {t['a11y']}</button><span class="soc">{''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)}</span></div>
 </footer>'''
     slides = ''.join(f'<a class="lk" href="{(k if lang == "kk" else r)}" target="_blank" rel="noopener"><span class="lk-logo"><img src="{zimg(img)}" alt="{cap_}" loading="lazy"></span><span class="lk-cap">{cap_} ↗</span></a>' for img, k, r, cap_ in LINKS)
     prev_l, next_l = ('Алдыңғы', 'Келесі') if lang == 'kk' else ('Назад', 'Вперёд')
@@ -289,7 +289,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=9">
+<link rel="stylesheet" href="{root}assets/style.css?v=10">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
@@ -299,7 +299,6 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
   {menu}
   <div class="nav-tools">
     <a class="nav-phone" href="tel:{PHONE_TEL}">{PHONE}</a>
-    <button class="icon-btn" type="button" data-a11y aria-pressed="false" aria-label="{t['a11y']}" title="{t['a11y']}">{ICON['eye']}</button>
     <span class="seg" role="group" aria-label="Тіл / Язык">{lang_sw}</span>
   </div>
   <button class="burger" type="button" data-burger aria-controls="menu" aria-expanded="false" aria-label="{t['menu']}">{ICON['burger']}</button>

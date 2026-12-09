@@ -250,3 +250,6 @@ html.a11y .section.dark{background:#000}
 .seg a:hover{color:var(--ink);text-decoration:none}
 .seg span{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 @media (max-width:1020px){.nav-tools{margin-left:auto}.nav{gap:8px}}
+.a11y-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.a11y-link svg{width:16px;height:16px}
+.a11y-link:hover{color:var(--accent,#0066CC)}
