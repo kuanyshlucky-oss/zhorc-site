@@ -419,3 +419,4 @@ mark.pr-hl{background:#FFE58F;border-radius:3px;padding:0 1px}
 }
 .pr-found{margin:10px 0 0;font-size:14px;color:var(--ink2)}
 mark.pr-hl{background:#FFF1B8;color:inherit;border-radius:4px;padding:0 2px}
+.pr-row[hidden],.pr-sec[hidden],.pr-none[hidden],.pr-found[hidden]{display:none}
