@@ -463,3 +463,10 @@ html.a11y.noimg main img,html.a11y.noimg main video{visibility:hidden}
 html.a11y .speaking{outline:3px solid #FFD60A!important;outline-offset:4px;background:rgba(255,214,10,.25)!important;border-radius:6px}
 html.a11y.tts-hover main :is(p,li,h1,h2,h3,td,th,figcaption,.pr-name,.role,a,button):hover{outline:2px dashed #0040A0;outline-offset:3px;cursor:help}
 @media (max-width:700px){.a11y-bar{top:56px}.a11y-bar .wrap{gap:8px 12px}.a11y-bar .off{margin-left:0}}
+.a11y-fab{position:fixed;right:20px;bottom:20px;z-index:50;height:60px;min-width:60px;padding:0 15px;border-radius:30px;border:0;background:#0066CC;color:#fff;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 10px 30px rgba(0,60,130,.35);font:inherit;font-weight:600;font-size:15px;transition:transform .2s ease,background .2s ease}
+.a11y-fab:hover{transform:translateY(-2px);background:#0055AA}
+.a11y-fab:focus-visible{outline:3px solid #FFD60A;outline-offset:3px}
+.a11y-fab-t{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s cubic-bezier(.22,1,.36,1)}
+.a11y-fab:hover .a11y-fab-t,.a11y-fab:focus-visible .a11y-fab-t{max-width:320px}
+html.a11y .a11y-fab{background:#FFD60A;color:#000}
+@media (max-width:700px){.a11y-fab{right:14px;bottom:14px;height:54px;min-width:54px;padding:0 12px}}
