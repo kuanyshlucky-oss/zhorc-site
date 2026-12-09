@@ -56,7 +56,8 @@ T = {
    contacts_l='Біз Таразда орналасқанбыз. Қоңырау шалыңыз немесе хат жазыңыз.', addr_h='Мекенжай', branch='2-филиал', branch_addr='Тараз қ., Т. Рысқұлов к-сі, 32 а',
    phones='Телефондар', write='Хат жазу', social='Әлеуметтік желілер', route='Картадан маршрут құру',
    news_l='Орталық пен денсаулық сақтау саласының жаңалықтары.', hosp_l='Құжаттар тізбесі және 2 және 3-кезеңдегі оңалтуға қарсы көрсетілімдер.',
-   staff_note='Мамандардың фотосуреттері кейін қосылады.',
+   staff_note='',
+   find='Бізді қалай табуға болады', open2gis='2ГИС-те ашу', route2gis='Маршрут құру', gallery='Фотосуреттер',
  ),
  'ru': dict(
    org='ГКП на ПХВ «Жамбылский областной реабилитационный центр»', short='ЖОРЦ', name='Жамбылский областной реабилитационный центр',
@@ -90,7 +91,8 @@ T = {
    contacts_l='Мы находимся в Таразе. Позвоните или напишите нам.', addr_h='Адрес', branch='Филиал №2', branch_addr='г. Тараз, ул. Т. Рыскулова, 32 а',
    phones='Телефоны', write='Написать', social='Социальные сети', route='Построить маршрут',
    news_l='Новости центра и здравоохранения.', hosp_l='Перечень документов и противопоказания для реабилитации 2-го и 3-го этапа.',
-   staff_note='Фотографии специалистов будут добавлены позже.',
+   staff_note='',
+   find='Как нас найти', open2gis='Открыть в 2ГИС', route2gis='Построить маршрут', gallery='Фотографии',
  ),
 }
 
@@ -118,6 +120,32 @@ PROC_PDF = [('Тендерная документация', 'Tender-dok--zakup-o
 PRICE_IMG = ['https://zhorc.kz/gallery_gen/f053d458dc0c0d1d9ecba789b9b02705_fit.jpg', 'https://zhorc.kz/gallery_gen/f3201a8b5fd3396350c12b3e7c8bf882_fit.jpg',
              'https://zhorc.kz/gallery_gen/7c77e7576d7a502ec580120c96941340_fit.jpg', 'https://zhorc.kz/gallery_gen/a942e8ea4c6867e56d22584d0108356b_fit.jpg']
 VIDEOS = ['ADILETGov', 'Қызылша (корь)', 'Диспорт', 'Эрготерапияның мақсаты', 'ADILETGov қаз', 'Комплекс Б', 'Емдік дене шынықтыру (ЕДШ)', 'Эрготерапия']
+
+
+# ---------------------------------------------------------------- фото со старого сайта (zhorc.kz)
+Z = 'https://zhorc.kz/'
+def zimg(path): return Z + urllib.parse.quote(urllib.parse.unquote(path), safe='/')
+STAFF_IMG = {
+ 'adult': ['gallery_gen/080feb17f8fae8df491bffe0704af275_2400x1602_fit.jpg','gallery_gen/a812f1e0b8c4aba5e4212a6a5a714362_792x1188_fit.jpg','gallery/dzhalilov-ts1685422064.jpg','gallery_gen/90e932649c52281e3bdba5f20d78e385_792x758_fit.jpeg','gallery_gen/37050d0a87a7083d219837ca40db9d0c_648x864_fit.jpeg','gallery_gen/4b0e12c945ba94ed63bad15d3a65a281_600x800_fit.jpeg','gallery_gen/3a252b2f85d70ae6db892a941117aed9_fit.jpeg','gallery_gen/40f707dfbb8a97a5a06158126862bc73_792x1188_fit.jpg','gallery_gen/1986844a2b301571e8f87ba5af865d6d_984x656_fit.jpg','gallery_gen/46bafe4263d7cf9ae559f8993bfde6e9_720x960_fit.jpg','gallery_gen/f75dcc3fb89072ac59c27e7c05b48870_432x850_fit.jpeg'],
+ 'child': ['gallery_gen/96a8bb181be0631941a14b492fa5574c_fit.jpeg','gallery_gen/428b54ee0bc255ac45196e9c33acb437_fit.jpg','gallery/kumargalieva-ts1685427067.jpg','gallery_gen/cd3990e36cc0213317166eba08910408_696x928_fit.jpeg','gallery_gen/60b2813423ca1e69004661f6ce39165e_984x656_fit.jpg','gallery_gen/c69bb3c5d2479ad3e17c858971552867_984x656_fit.jpg','gallery_gen/93f1455b587448fa8685fcc8c66057cb_fit.jpeg','gallery_gen/97a7c3abe4425b3405bf73a04332a25c_744x970_fit.jpg','gallery_gen/580f9d710e37a4d9ae185b801b5eb5a3_674x924_fit.jpg','gallery_gen/8d3a20e9947bbbe6f990eafc55728753_744x1164_fit.jpg'],
+ 'med': ['gallery_gen/dcbafc0993a44cf3025ab0dae2b1d419_768x1024_fit.jpg','gallery_gen/064ca306c8f186920a78237d4c2e57f9_1008x672_fit.jpg','gallery_gen/04dfbf3b9aa010d6f779c03444cfcd85_960x768_fit.jpg','gallery_gen/0ecad5d267ac1271b5d3e06ca1a104ed_720x964_fit.jpg','gallery/usmanova-ts1698048577.jpg'],
+}
+HERO_IMG = 'gallery_gen/14c2a03b279e47646360e40ebb1c727b_1546x1032_fit.jpg'
+ABOUT_IMG = ['gallery/image3-ts1684318103.jpg','gallery/image1-ts1684812895.jpg','gallery_gen/768422f71de3896f96620a8e97437e83_1080x720_fit.jpg','gallery_gen/c46b7fdce7ddb0001c42ba24453f73df_1080x720_fit.jpg']
+NEWS_IMG = {
+ 1: ['gallery/спид картинка.jpg'], 2: ['gallery_gen/9476380b91e5b2862879cf9d15e3e711_fit.jpg'], 3: ['gallery/фомс мәмс.png'],
+ 4: ['gallery/qalqan.jpg'], 5: ['gallery/СПП.jpg'], 6: ['gallery/КР конституция.jpg'],
+ 7: ['gallery_gen/1870087899ac9c013f94275df86cff1f_fit.jpg','gallery_gen/9b9cf5fb4c7e67db36e99fe74d0bce4a_fit.jpg','gallery_gen/d402aefc91588754949fa06eb471b4a7_fit.jpg','gallery_gen/1b8cb2f94a23c65bb9c8320a01877be9_fit.jpg','gallery_gen/be4f29c7d21e4c7de59618daa1838585_fit.jpg'],
+ 14: ['gallery_gen/a67d5f66bec6a4a0ed0189271bef602e_fit.jpg','gallery_gen/504e54a055bcfda512aab073b5f49d6c_fit.jpg','gallery_gen/82bbf30ddad8833373366e9ff2e9d2e4_fit.jpg'],
+ 19: ['gallery_gen/4882d875e2ebd13253fcc89ab0d489ac_fit.jpg','gallery_gen/622e09772f7e08f25573e4a584b028fd_fit.jpg','gallery_gen/7943183bff1913ade2ba42bbd1a015bb_fit.jpg','gallery_gen/176690b88cf7026dbe248ff5f257274f_fit.jpg','gallery_gen/9f1ddfadc72fa4157f0abfa62afcf4ab_fit.jpg','gallery_gen/ac17389465a6d042ab1930d30517f2dd_fit.jpg'],
+ 20: ['gallery_gen/bcb5d17b3847f3541ab86b2864854d10_fit.jpg'], 26: ['gallery_gen/dd2e67a7de24ff26e2727a7cc65830ea_fit.jpg'],
+ 28: ['gallery_gen/ba13417956cafac03ddbee098ddde239_fit.jpg','gallery_gen/2feb6d0e14a009b42de8eabf955dadab_fit.jpg'],
+ 31: ['gallery_gen/f1d75e38f9621f50dcb73c713c058bcc_fit.jpg','gallery_gen/369a40d5237528f21315b8e028715e76_fit.jpg'],
+ 33: ['gallery_gen/159d5c835e52ee7d10c470a9d44503fc_fit.png'],
+}
+GIS_FIRM = 'https://2gis.kz/taraz/firm/70000001054807722'
+GIS_ROUTE = 'https://2gis.kz/taraz/directions/points/%7C71.41495%2C42.877846%3B70000001054807722'
+GIS_WIDGET = 'https://widgets.2gis.com/widget?type=firmsonmap&amp;options=%7B%22pos%22%3A%7B%22lat%22%3A42.877846%2C%22lon%22%3A71.41495%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22taraz%22%7D%2C%22org%22%3A%2270000001054807722%22%7D'
 
 # ---------------------------------------------------------------- helpers
 URL_RE = re.compile(r'(https?://[^\s<>"«»]+)')
@@ -227,6 +255,11 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
   </div>
   <div class="wrap bottom"><span>© 1996–2026 {t['org']}</span><span class="soc">{''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)}</span></div>
 </footer>'''
+    mapblock = f'''<section class="map-sec"><div class="wrap">
+  <div class="map-head"><div><h2 class="h2" style="font-size:32px">{t['find']}</h2><p class="muted" style="margin-top:6px">{t['address']} · <a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
+  <div class="btns"><a class="btn" href="{GIS_FIRM}" target="_blank" rel="noopener">{t['open2gis']}</a><a class="btn ghost" href="{GIS_ROUTE}" target="_blank" rel="noopener">{t['route2gis']} ›</a></div></div>
+  <div class="map"><iframe title="{t['find']} — 2ГИС" loading="lazy" src="{GIS_WIDGET}"></iframe></div>
+</div></section>'''
     full_title = esc(title) + (' — ' + t['short'] if slug != 'index' else '')
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -257,6 +290,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <main id="main">
 {body}
 </main>
+{mapblock}
 {foot}
 <script src="{root}assets/app.js"></script>
 </body>
@@ -334,6 +368,14 @@ def fix_title(slugtxt):
     t = sentence(t)
     return t[:1].upper() + t[1:]
 
+def news_gallery(i):
+    im = NEWS_IMG.get(i + 1, [])
+    return ('<div class="gallery">' + ''.join(f'<a href="{zimg(x)}" target="_blank" rel="noopener"><img src="{zimg(x)}" alt="" loading="lazy"></a>' for x in im) + '</div>') if im else ''
+
+def cover(i):
+    im = NEWS_IMG.get(i + 1)
+    return f'<div class="cover"><img src="{zimg(im[0])}" alt="" loading="lazy"></div>' if im else ''
+
 DATES = {0: '01.12.2026', 1: '01.10.2026', 2: '25.05.2026', 3: '21.04.2026', 4: '11.03.2026', 5: '09.02.2026'}
 
 def excerpt(lines, n=150):
@@ -376,6 +418,7 @@ def bio_html(lines):
 def dept_page(lang, key, url_part, tag, lead):
     t = T[lang]
     people = staff_from(page(url_part))
+    photos = STAFF_IMG.get(key, [])
     cards = []
     for n, pp in enumerate(people):
         role = pp['role']
@@ -384,10 +427,10 @@ def dept_page(lang, key, url_part, tag, lead):
         badge = f'<span class="head-badge">{t["head"]}</span>' if n == 0 else ''
         bio = f'<details><summary>{t["bio"]}</summary>{bio_html(pp["bio"])}</details>' if pp['bio'] else ''
         cards.append(f'''<article class="person">{badge}
-  <div class="person-top"><div class="avatar" aria-hidden="true">{esc(initials(pp['name']))}</div>
+  <div class="person-top"><div class="avatar">{(f'<img src="{zimg(photos[n])}" alt="{esc(pp[chr(110)+chr(97)+chr(109)+chr(101)])}" loading="lazy">' if n < len(photos) else esc(initials(pp['name'])))}</div>
   <div><h3>{esc(pp['name'])}</h3><p class="role">{esc(cap(sentence(role)))}</p></div></div>{bio}</article>''')
     body = page_head(lang, t[key], lead, crumbs=[(t['depts'], 'index.html#departments')]) + f'''
-<section class="wrap"><h2 class="h2" style="padding-top:56px">{t['staff']}</h2><p class="muted" style="margin-top:8px">{t['staff_note']}</p>
+<section class="wrap"><h2 class="h2" style="padding-top:56px">{t['staff']}</h2>
 <div class="staff">{''.join(cards)}</div></section>'''
     return body
 
@@ -413,14 +456,14 @@ def build(lang):
     files = {}
 
     # home
-    nc = ''.join(f'''<a class="news-card" href="news/{i + 1}.html"><span class="date">{DATES.get(i, '')}</span><h3>{esc(n['title'])}</h3><p>{esc(excerpt(n['lines'], 110))}</p></a>''' for i, n in enumerate(news[:3]))
+    nc = ''.join(f'''<a class="news-card" href="news/{i + 1}.html">{cover(i)}<span class="date">{DATES.get(i, '')}</span><h3>{esc(n['title'])}</h3><p>{esc(excerpt(n['lines'], 110))}</p></a>''' for i, n in enumerate(news[:3]))
     home = f'''
 <section class="hero"><div class="wrap center">
   <p class="eyebrow">{t['name']}</p>
   <h1 class="h-hero" style="margin-top:16px">{t['hero_h']}</h1>
   <p class="lead">{t['hero_l']}</p>
   <div class="btns"><a class="btn" href="hospitalization.html">{t['how']}</a><a class="btn ghost" href="#departments">{t['about_depts']} ›</a></div>
-  <div class="hero-pic" data-photo="building">{t['hero_pic']}</div>
+  <div class="hero-pic"><img src="{zimg(HERO_IMG)}" alt="{t['hero_pic']}"></div>
 </div></section>
 <section class="section" style="padding:80px 0"><div class="wrap stats">
   <div class="stat"><b>3 183</b><span>{t['st1']}</span></div>
@@ -485,7 +528,7 @@ def build(lang):
   <div class="card soft-card"><span class="tag">{t['vision']}</span><p style="color:var(--ink)">{esc(' '.join(L[i_vis + 1:i_goal]))}</p></div>
   <div class="card soft-card"><span class="tag">{t['goals']}</span><p style="color:var(--ink)">{esc(' '.join(L[i_goal + 1:]))}</p></div></div>'''
     about = page_head(lang, t['about'], t['hero_l']) + f'''<div class="wrap"><div class="prose" style="max-width:none">
-{mvv}<h2>{t['history']}</h2><div style="max-width:820px">{prose(hist)}</div><h2>{t['indicators']}</h2>{tbl}</div></div>'''
+{mvv}<div class="gallery">{''.join(f'<a href="{zimg(x)}" target="_blank" rel="noopener"><img src="{zimg(x)}" alt="{t[chr(97)+chr(98)+chr(111)+chr(117)+chr(116)]}" loading="lazy"></a>' for x in ABOUT_IMG)}</div><h2>{t['history']}</h2><div style="max-width:820px">{prose(hist)}</div><h2>{t['indicators']}</h2>{tbl}</div></div>'''
     files['about'] = (t['about'], about)
 
     # departments
@@ -557,11 +600,11 @@ def build(lang):
         f'<div class="wrap" style="padding:56px 24px 96px"><h2 class="h2" style="font-size:30px;margin-bottom:20px">{t["videos"]}</h2><ul class="doc-list">{vids}</ul></div>')
 
     # news
-    cards = ''.join(f'''<a class="news-card" href="news/{i + 1}.html"><span class="date">{DATES.get(i, '')}</span><h3>{esc(n['title'])}</h3><p>{esc(excerpt(n['lines']))}</p></a>''' for i, n in enumerate(news))
+    cards = ''.join(f'''<a class="news-card" href="news/{i + 1}.html">{cover(i)}<span class="date">{DATES.get(i, '')}</span><h3>{esc(n['title'])}</h3><p>{esc(excerpt(n['lines']))}</p></a>''' for i, n in enumerate(news))
     files['news'] = (t['news'], page_head(lang, t['news'], t['news_l']) + f'<div class="wrap" style="padding:56px 24px 96px"><div class="news-grid">{cards}</div></div>')
     for i, n in enumerate(news):
         body = page_head(lang, n['title'], DATES.get(i, ''), depth=1, crumbs=[(t['news'], '../news.html')]) + \
-            f'<div class="wrap"><div class="prose">{prose(n["lines"])}<p style="margin-top:40px"><a href="../news.html">‹ {t["back"]}</a></p></div></div>'
+            f'<div class="wrap"><div class="prose">{news_gallery(i)}{prose(n["lines"])}<p style="margin-top:40px"><a href="../news.html">‹ {t["back"]}</a></p></div></div>'
         with open(os.path.join(base, 'news', f'{i + 1}.html'), 'w', encoding='utf-8') as f:
             f.write(layout(lang, f'news/{i + 1}', n['title'], body, depth=1, alt_slug=f'news/{i + 1}'))
 
@@ -572,8 +615,7 @@ def build(lang):
   <div class="card soft-card"><span class="tag">{t['addr_h']}</span><h3>{t['address']}</h3><p>{t['city']}</p><p><b style="color:var(--ink)">{t['branch']}:</b> {t['branch_addr']}</p></div>
   <div class="card soft-card"><span class="tag">{t['phones']}</span><h3><a href="tel:{PHONE_TEL}" style="color:var(--ink)">{PHONE}</a></h3><p>{t['phone_l']}</p><p>{t['fax_l']}: {FAX}<br>{t['proc_l']}: {PROC_PHONE}</p></div>
   <div class="card soft-card"><span class="tag">{t['write']}</span><h3><a href="mailto:{MAIL}" style="color:var(--ink)">{MAIL}</a></h3><p>{t['social']}: {', '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)}</p></div>
-</div>
-<div class="wrap"><div class="map"><iframe title="{t['addr_h']}" loading="lazy" src="https://yandex.kz/map-widget/v1/?text={q}&amp;z=16"></iframe></div></div>'''
+</div>'''
     files['contacts'] = (t['contacts'], contacts)
 
     for slug, (title, body) in files.items():
