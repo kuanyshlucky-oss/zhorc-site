@@ -262,3 +262,4 @@ html.a11y .section.dark{background:#000}
 .soc-ico svg{width:28px;height:28px}
 .btn.small{padding:9px 18px;font-size:15px;margin-top:auto}
 .soc-card:hover .btn.small{filter:brightness(1.08)}
+.brand-logo{mix-blend-mode:normal;filter:url(#knock)}
