@@ -311,7 +311,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 {linksblock}
 {mapblock}
 {foot}
-<script src="{root}assets/app.js?v=11"></script>
+<script src="{root}assets/app.js?v=12"></script>
 </body>
 </html>'''
 
