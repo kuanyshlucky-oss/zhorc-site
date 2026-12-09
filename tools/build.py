@@ -96,6 +96,7 @@ T = {
  ),
 }
 
+SITE = 'https://kuanyshlucky-oss.github.io/zhorc-site/'
 PHONE = '8 (7262) 46-43-66'; PHONE_TEL = '+77262464366'
 FAX = '8 (7262) 46-59-43'; PROC_PHONE = '8 (7262) 46-50-32'; MAIL = 'orc-mid@mail.ru'
 SOCIAL = [('Instagram', 'https://www.instagram.com/zhoootarazz/'), ('Facebook', 'https://www.facebook.com/zhoootaraz1'),
@@ -278,20 +279,53 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
   <div class="map"><iframe title="{t['find']} — 2ГИС" loading="lazy" src="{GIS_WIDGET}"></iframe></div>
 </div></section>'''
     full_title = esc(title) + (' — ' + t['short'] if slug != 'index' else '')
+    page_path = slug + '.html' if slug != 'index' else ''
+    url_kk = SITE + (alt + '.html' if alt != 'index' else '')
+    url_ru = SITE + 'ru/' + (alt + '.html' if alt != 'index' else '')
+    canon = url_kk if lang == 'kk' else url_ru
+    d = ''
+    for m in list(re.finditer(r'<p( class="lead")[^>]*>(.*?)</p>', body, re.S)) + list(re.finditer(r'<p()[^>]*>(.*?)</p>', body, re.S)):
+        c = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', m.group(2)))).strip()
+        if len(c) >= 40: d = c; break
+    if len(d) < 40: d = (t['name'] + '. ' + t['hero_l']) if not d else d + ' ' + t['name'] + '.'
+    desc = esc(d[:157] + '…' if len(d) > 160 else d)
+    im = re.search(r'<img[^>]+src="(https://[^"]+)"', body)
+    og_img = im.group(1) if im and 'ytimg' not in im.group(1) else zimg(HERO_IMG)
+    ld = ''
+    if slug in ('index', 'contacts'):
+        import json as _j
+        ld = '<script type="application/ld+json">' + _j.dumps({
+            '@context': 'https://schema.org', '@type': 'MedicalClinic', 'name': t['name'], 'url': canon,
+            'logo': zimg('gallery_gen/8ee96cbe4fb187ec7369d28acab134cf_182x152_fit.jpg'), 'image': zimg(HERO_IMG),
+            'telephone': '+77262464366', 'email': MAIL, 'medicalSpecialty': ['PhysicalTherapy', 'Neurologic'],
+            'address': {'@type': 'PostalAddress', 'streetAddress': 'ул. Ултанбаева, 111' if lang == 'ru' else 'Ұлтанбаев к-сі, 111',
+                        'addressLocality': 'Тараз', 'postalCode': '080014', 'addressCountry': 'KZ'},
+            'geo': {'@type': 'GeoCoordinates', 'latitude': 42.877846, 'longitude': 71.41495},
+            'openingHours': 'Mo-Fr 08:00-18:00', 'sameAs': [u for _, u in SOCIAL]}, ensure_ascii=False) + '</script>'
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
-<meta name="description" content="{esc(t['name'])}. {esc(t['hero_l'])}">
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="kk" href="{url_kk}"><link rel="alternate" hreflang="ru" href="{url_ru}"><link rel="alternate" hreflang="x-default" href="{url_kk}">
+<meta property="og:type" content="{'article' if slug.startswith('news/') else 'website'}">
+<meta property="og:site_name" content="{esc(t['name'])}">
+<meta property="og:title" content="{full_title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{og_img}">
+<meta property="og:locale" content="{'kk_KZ' if lang == 'kk' else 'ru_RU'}">
+<meta name="twitter:card" content="summary_large_image">
+{ld}
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" sizes="120x120" href="https://zhorc.kz/gallery/favicons/favicon-120x120.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://zhorc.kz/gallery/favicons/favicon-180x180.png">
-<link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=24">
+<link rel="stylesheet" href="{root}assets/style.css?v=25">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
@@ -301,6 +335,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
   {menu}
   <div class="nav-tools">
     <a class="nav-phone" href="tel:{PHONE_TEL}">{PHONE}</a>
+    <button type="button" class="icon-btn" data-search aria-label="{'Сайттан іздеу' if lang == 'kk' else 'Поиск по сайту'}" title="{'Сайттан іздеу' if lang == 'kk' else 'Поиск по сайту'}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <span class="seg" role="group" aria-label="Тіл / Язык">{lang_sw}</span>
   </div>
   <button class="burger" type="button" data-burger aria-controls="menu" aria-expanded="false" aria-label="{t['menu']}">{ICON['burger']}</button>
@@ -312,7 +347,8 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 {mapblock}
 {foot}
 <button type="button" class="a11y-fab" data-a11y aria-pressed="false" aria-label="{t['a11y']}" title="{t['a11y']}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 1.5L20 8"/><path d="M12 9.5V14"/><path d="M9 21l3-7 3 7"/></svg><span class="a11y-fab-t">{t['a11y']}</span></button>
-<script src="{root}assets/app.js?v=15"></script>
+<dialog class="sdlg" data-here="{here}" data-idx="{root}assets/search-{lang}.json" aria-label="{'Сайттан іздеу' if lang == 'kk' else 'Поиск по сайту'}"><div class="sdlg-in"><label class="pr-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="{'Іздеу: бөлімше, баға, құжат…' if lang == 'kk' else 'Поиск: отделение, цены, документы…'}" data-sq></label><button type="button" class="pm-close" data-sclose aria-label="×">×</button><ul class="sres" data-empty="{'Ештеңе табылмады' if lang == 'kk' else 'Ничего не найдено'}"></ul></div></dialog>
+<script src="{root}assets/app.js?v=16"></script>
 </body>
 </html>'''
 
@@ -596,6 +632,13 @@ def titles_after_header(p):
     return ls[1:]
 
 # ---------------------------------------------------------------- build
+INDEX = {'kk': [], 'ru': []}
+def idx_add(lang, url, title, body):
+    txt = re.sub(r'<(script|template|style)[^>]*>.*?</\1>', ' ', body, flags=re.S)
+    txt = html.unescape(re.sub(r'<[^>]+>', ' ', txt))
+    txt = re.sub(r'\s+', ' ', txt).strip()
+    INDEX[lang].append({'t': title, 'u': url, 'x': txt[:2000]})
+
 def build(lang):
     t = T[lang]
     base = OUT if lang == 'kk' else os.path.join(OUT, 'ru')
@@ -857,10 +900,12 @@ def build(lang):
 
     # news
     cards = ''.join(f'''<a class="news-card" href="news/{i + 1}.html">{cover(i)}<span class="date">{DATES.get(i, '')}</span><h3>{esc(n['title'])}</h3><p>{esc(excerpt(n['lines']))}</p></a>''' for i, n in enumerate(news))
-    files['news'] = (t['news'], page_head(lang, t['news'], t['news_l']) + f'<div class="wrap" style="padding:56px 24px 96px"><div class="news-grid">{cards}</div></div>')
+    nq = 'Жаңалықтардан іздеу…' if lang == 'kk' else 'Поиск по новостям…'
+    files['news'] = (t['news'], page_head(lang, t['news'], t['news_l']) + f'<div class="wrap" style="padding:40px 24px 96px"><label class="pr-search" style="max-width:520px;margin-bottom:28px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="{nq}" aria-label="{nq}" data-nq></label><div class="news-grid">{cards}</div><p class="pr-none" data-nnone hidden>{"Ештеңе табылмады" if lang == "kk" else "Ничего не найдено"}</p></div>')
     for i, n in enumerate(news):
         body = page_head(lang, n['title'], DATES.get(i, ''), depth=1, crumbs=[(t['news'], '../news.html')]) + \
             f'<div class="wrap"><div class="prose">{news_gallery(i)}{prose(n["lines"])}<p style="margin-top:40px"><a href="../news.html">‹ {t["back"]}</a></p></div></div>'
+        idx_add(lang, f'news/{i + 1}.html', n['title'], body)
         with open(os.path.join(base, 'news', f'{i + 1}.html'), 'w', encoding='utf-8') as f:
             f.write(layout(lang, f'news/{i + 1}', n['title'], body, depth=1, alt_slug=f'news/{i + 1}'))
 
@@ -873,9 +918,26 @@ def build(lang):
   <div class="card soft-card"><span class="tag">{t['hours_h']}</span><h3>{t['hours']}</h3><p>{t['lunch']}<br>{t['wknd']}</p></div>
   <div class="card soft-card"><span class="tag">{t['write']}</span><h3><a href="mailto:{MAIL}" style="color:var(--ink)">{MAIL}</a></h3><p>{t['social']}: {', '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)}</p></div>
 </div>'''
+    kk = lang == 'kk'
+    F = dict(h='Бізге жазыңыз' if kk else 'Напишите нам', l=('Сұрағыңызды қалдырыңыз — хат пошта бағдарламаңызда ашылады, оны тек жіберу қалады.' if kk else 'Оставьте вопрос: письмо откроется в вашей почтовой программе, останется только отправить.'),
+             name='Аты-жөніңіз' if kk else 'Ваше имя', phone='Телефон', topic='Тақырып' if kk else 'Тема',
+             topics=(['Емдеуге жатқызу', 'Ақылы қызметтер мен бағалар', 'Құжаттар', 'Ұсыныс немесе шағым', 'Басқа'] if kk else ['Госпитализация', 'Платные услуги и цены', 'Документы', 'Предложение или жалоба', 'Другое']),
+             msg='Хабарлама' if kk else 'Сообщение', send='Хат жазу' if kk else 'Написать письмо',
+             note=('Жедел сұрақтар бойынша қоңырау шалыңыз: ' if kk else 'По срочным вопросам звоните: '))
+    opts = ''.join(f'<option>{x}</option>' for x in F['topics'])
+    contacts += f'''<section class="wrap cform-sec"><div class="cform-box">
+  <div><h2 class="h2" style="font-size:32px">{F['h']}</h2><p class="muted" style="margin-top:10px">{F['l']}</p><p class="muted" style="margin-top:14px">{F['note']}<a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
+  <form class="cform" data-mail="{MAIL}" novalidate>
+    <label>{F['name']}<input name="name" required autocomplete="name"></label>
+    <label>{F['phone']}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___ __ __"></label>
+    <label class="full">{F['topic']}<select name="topic">{opts}</select></label>
+    <label class="full">{F['msg']}<textarea name="msg" rows="5" required></textarea></label>
+    <button class="btn full" type="submit">{F['send']} ›</button>
+  </form></div></section>'''
     files['contacts'] = (t['contacts'], contacts)
 
     for slug, (title, body) in files.items():
+        idx_add(lang, slug + '.html', title, body)
         with open(os.path.join(base, slug + '.html'), 'w', encoding='utf-8') as f:
             f.write(layout(lang, slug, title, body))
     return len(files) + len(news)
@@ -885,4 +947,22 @@ if __name__ == '__main__':
     os.makedirs(OUT)
     shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(OUT, 'assets'))
     n = build('kk') + build('ru')
+    for lg in ('kk', 'ru'):
+        with open(os.path.join(OUT, 'assets', f'search-{lg}.json'), 'w', encoding='utf-8') as f:
+            json.dump(INDEX[lg], f, ensure_ascii=False, separators=(',', ':'))
+    urls = [SITE + ('' if lg == 'kk' else 'ru/') + (it['u'] if it['u'] != 'index.html' else '') for lg in ('kk', 'ru') for it in INDEX[lg]]
+    with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{urllib.parse.quote(u, safe=":/")}</loc></url>\n' for u in urls) + '</urlset>\n')
+    with open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write('User-agent: *\nAllow: /\nSitemap: ' + SITE + 'sitemap.xml\n')
+    t = T['kk']; tr = T['ru']
+    nf = f'''<section class="nf"><div class="wrap"><p class="nf-code">404</p>
+<h1 class="h-page">Бет табылмады</h1><p class="lead">Мұндай бет жоқ немесе ол көшірілген.</p>
+<h2 class="h2" style="font-size:28px;margin-top:28px">Страница не найдена</h2><p class="lead">Такой страницы нет или она была перемещена.</p>
+<div class="btns" style="margin-top:28px"><a class="btn" href="index.html">Басты бет</a><a class="btn ghost" href="ru/index.html">Главная страница ›</a><button type="button" class="btn ghost" data-search>Іздеу / Поиск</button></div></div></section>'''
+    page = layout('kk', '404', 'Бет табылмады / Страница не найдена', nf)
+    base = '/' + SITE.split('/', 3)[3]
+    page = page.replace('<head>', f'<head>\n<base href="{base}">', 1).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
+    with open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8') as f:
+        f.write(page)
     print('pages:', n)

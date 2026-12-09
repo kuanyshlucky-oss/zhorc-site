@@ -222,3 +222,42 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')stop();});
   window.addEventListener('pagehide',stop);
 })();
+/* Поиск по сайту */
+(function(){
+  var dlg=document.querySelector('.sdlg');if(!dlg)return;
+  var inp=dlg.querySelector('[data-sq]'),ul=dlg.querySelector('.sres'),here=dlg.dataset.here||'',data=null,loading=null;
+  var KZ={'ә':'а','і':'и','ң':'н','ғ':'г','ү':'у','ұ':'у','қ':'к','ө':'о','һ':'х','ё':'е','й':'и'};
+  function norm(s){return s.toLowerCase().replace(/[әіңғүұқөһёй]/g,function(c){return KZ[c];});}
+  function load(){if(data||loading)return loading;loading=fetch(dlg.dataset.idx).then(function(r){return r.json();}).then(function(j){data=j.map(function(d){d.n=norm(d.t+' '+d.x);d.nt=norm(d.t);return d;});}).catch(function(){data=[];});return loading;}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function snip(d,toks){var nx=norm(d.x),i=-1;for(var k=0;k<toks.length&&i<0;k++)i=nx.indexOf(toks[k]);if(i<0)return d.x.slice(0,140)+'…';var a=Math.max(0,i-60);return (a?'…':'')+d.x.slice(a,a+170)+'…';}
+  function hl(s,toks){var out=esc(s);toks.forEach(function(t){if(t.length<2)return;var n=norm(out),i=n.indexOf(t);if(i>-1)out=out.slice(0,i)+'<mark class="pr-hl">'+out.slice(i,i+t.length)+'</mark>'+out.slice(i+t.length);});return out;}
+  function run(){var v=inp.value.trim();if(!v){ul.innerHTML='';return;}var toks=norm(v).split(/\s+/).filter(Boolean);
+    load().then(function(){var res=data.map(function(d){var sc=0;for(var i=0;i<toks.length;i++){var t=toks[i];if(d.n.indexOf(t)<0)return null;sc+=(d.nt.indexOf(t)>-1?10:1);}if(d.u.indexOf('news/')===0)sc-=0.5;return {d:d,s:sc};}).filter(Boolean).sort(function(a,b){return b.s-a.s;}).slice(0,12);
+      ul.innerHTML=res.length?res.map(function(r){var d=r.d;return '<li><a href="'+here+d.u+'"><b>'+hl(d.t,toks)+'</b><small>'+hl(snip(d,toks),toks)+'</small></a></li>';}).join(''):'<li class="empty">'+ul.dataset.empty+'</li>';});}
+  var tm;inp.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,120);});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=ul.querySelector('a');if(a)location.href=a.href;}if(e.key==='ArrowDown'){var a2=ul.querySelector('a');if(a2){e.preventDefault();a2.focus();}}});
+  ul.addEventListener('keydown',function(e){var a=e.target.closest('li');if(!a)return;if(e.key==='ArrowDown'&&a.nextElementSibling){e.preventDefault();a.nextElementSibling.querySelector('a').focus();}if(e.key==='ArrowUp'){e.preventDefault();(a.previousElementSibling?a.previousElementSibling.querySelector('a'):inp).focus();}});
+  function open(){load();dlg.showModal?dlg.showModal():dlg.setAttribute('open','');setTimeout(function(){inp.focus();},30);}
+  document.addEventListener('click',function(e){if(e.target.closest('[data-search]'))open();if(e.target.closest('[data-sclose]')||e.target===dlg)dlg.close();});
+  document.addEventListener('keydown',function(e){if((e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open();}});
+})();
+/* Поиск по новостям */
+(function(){
+  var q=document.querySelector('[data-nq]');if(!q)return;var cards=document.querySelectorAll('.news-card'),none=document.querySelector('[data-nnone]');
+  var KZ={'ә':'а','і':'и','ң':'н','ғ':'г','ү':'у','ұ':'у','қ':'к','ө':'о','һ':'х','ё':'е','й':'и'};
+  function norm(s){return s.toLowerCase().replace(/[әіңғүұқөһёй]/g,function(c){return KZ[c];});}
+  cards.forEach(function(c){c._n=norm(c.textContent);});
+  q.addEventListener('input',function(){var t=norm(q.value.trim()).split(/\s+/).filter(Boolean),n=0;cards.forEach(function(c){var m=t.every(function(x){return c._n.indexOf(x)>-1;});c.style.display=m?'':'none';if(m)n++;});none.hidden=n>0;});
+})();
+/* Форма обращения → письмо */
+(function(){
+  var f=document.querySelector('.cform');if(!f)return;
+  f.addEventListener('submit',function(e){e.preventDefault();var ok=true;
+    ['name','msg'].forEach(function(n){var el=f.elements[n];var bad=!el.value.trim();el.classList.toggle('bad',bad);if(bad&&ok){el.focus();ok=false;}});
+    if(!ok)return;
+    var subj=f.elements.topic.value+' — '+f.elements.name.value.trim();
+    var body=f.elements.msg.value.trim()+'\n\n'+f.elements.name.value.trim()+(f.elements.phone.value.trim()?'\n'+f.elements.phone.value.trim():'');
+    location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  });
+})();
