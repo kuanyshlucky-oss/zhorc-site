@@ -272,7 +272,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=6">
+<link rel="stylesheet" href="{root}assets/style.css?v=7">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
@@ -292,7 +292,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 </main>
 {mapblock}
 {foot}
-<script src="{root}assets/app.js"></script>
+<script src="{root}assets/app.js?v=7"></script>
 </body>
 </html>'''
 
@@ -466,10 +466,10 @@ def build(lang):
   <div class="hero-pic"><img src="{zimg(HERO_IMG)}" alt="{t['hero_pic']}"></div>
 </div></section>
 <section class="section" style="padding:80px 0"><div class="wrap stats">
-  <div class="stat"><b>3 183</b><span>{t['st1']}</span></div>
-  <div class="stat"><b>150</b><span>{t['st2']}</span></div>
-  <div class="stat"><b>4</b><span>{t['st3']}</span></div>
-  <div class="stat"><b>1996</b><span>{t['st4']}</span></div>
+  <div class="stat"><b data-count="3183">3 183</b><span>{t['st1']}</span></div>
+  <div class="stat"><b data-count="150">150</b><span>{t['st2']}</span></div>
+  <div class="stat"><b data-count="4">4</b><span>{t['st3']}</span></div>
+  <div class="stat"><b data-count="1996" data-from="1900" data-plain="1">1996</b><span>{t['st4']}</span></div>
 </div></section>
 <section class="section soft" id="departments"><div class="wrap">
   <h2 class="h2 center">{t['d_h']}</h2><p class="lead center" style="margin-top:12px">{t['d_l']}</p>
