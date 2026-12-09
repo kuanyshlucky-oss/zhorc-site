@@ -253,3 +253,4 @@ html.a11y .section.dark{background:#000}
 .a11y-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .a11y-link svg{width:16px;height:16px}
 .a11y-link:hover{color:var(--accent,#0066CC)}
+.brand-logo{height:36px;width:auto;display:block;mix-blend-mode:multiply;flex:none}

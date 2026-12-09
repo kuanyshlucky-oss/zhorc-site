@@ -286,16 +286,18 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <title>{full_title}</title>
 <meta name="description" content="{esc(t['name'])}. {esc(t['hero_l'])}">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="120x120" href="https://zhorc.kz/gallery/favicons/favicon-120x120.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://zhorc.kz/gallery/favicons/favicon-180x180.png">
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=10">
+<link rel="stylesheet" href="{root}assets/style.css?v=11">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="header"><nav class="wrap nav" aria-label="{t['menu']}">
-  <a class="brand" href="{h('index')}"><span class="brand-mark" aria-hidden="true">Ж</span>{t['short']}</a>
+  <a class="brand" href="{h('index')}"><img class="brand-logo" src="https://zhorc.kz/gallery_gen/8ee96cbe4fb187ec7369d28acab134cf_182x152_fit.jpg" alt="" width="44" height="37">{t['short']}</a>
   {menu}
   <div class="nav-tools">
     <a class="nav-phone" href="tel:{PHONE_TEL}">{PHONE}</a>
