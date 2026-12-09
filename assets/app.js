@@ -45,3 +45,20 @@
   ['mouseleave','focusout'].forEach(function(e){car.addEventListener(e,function(){paused=false;});});
   setInterval(function(){if(!paused&&!document.hidden)go(1);},3500);
 })();
+/* person modal */
+(function(){
+  var dlg=document.querySelector('.pmodal'); if(!dlg) return;
+  var body=dlg.querySelector('.pm-body'), last=null;
+  function open(card){
+    var tpl=card.querySelector('template'); if(!tpl) return;
+    body.innerHTML=tpl.innerHTML; body.scrollTop=0; last=card;
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    document.body.classList.add('pm-lock');
+  }
+  function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  dlg.addEventListener('close',function(){ document.body.classList.remove('pm-lock'); if(last) last.focus(); });
+  dlg.querySelector('.pm-close').addEventListener('click',close);
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
+  document.addEventListener('click',function(e){ var c=e.target.closest('[data-person]'); if(c) open(c); });
+  document.addEventListener('keydown',function(e){ var c=e.target.closest&&e.target.closest('[data-person]'); if(c&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); open(c); } });
+})();

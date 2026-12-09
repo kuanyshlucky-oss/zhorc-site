@@ -291,7 +291,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=15">
+<link rel="stylesheet" href="{root}assets/style.css?v=16">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
@@ -311,7 +311,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 {linksblock}
 {mapblock}
 {foot}
-<script src="{root}assets/app.js?v=8"></script>
+<script src="{root}assets/app.js?v=9"></script>
 </body>
 </html>'''
 
@@ -434,6 +434,71 @@ def bio_html(lines):
     if ul: out.append('</ul>')
     return ''.join(out)
 
+SVG = lambda d: f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+PI = {
+ 'exp': SVG('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ 'cat': SVG('<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'),
+ 'deg': SVG('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>'),
+ 'award': SVG('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'),
+ 'edu': SVG('<path d="M4 19V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M8 7h7"/>'),
+ 'bio': SVG('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'),
+ 'course': SVG('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/>'),
+}
+
+def person_modal(lang, name, role, photo, bio, is_head):
+    txt = ' '.join(bio)
+    kk = lang == 'kk'
+    facts = []
+    m = re.search(r'(?:Опыт работы|стаж[а-я]*|еңбек өтілі|жұмыс өтілі|жұмыс тәжірибесі|тәжірибесі)[^0-9]{0,25}(\d{1,2})', txt, re.I) or \
+        re.search(r'(\d{1,2})\s*(?:лет|года|год|жыл)', txt)
+    if m:
+        facts.append(('exp', (f'{m.group(1)} жыл' if kk else f'{m.group(1)} лет'), 'Еңбек өтілі' if kk else 'Стаж'))
+    if re.search(r'выс[шщ]\w* категори|жоғары санат', txt, re.I):
+        facts.append(('cat', 'Жоғары' if kk else 'Высшая', 'Санат' if kk else 'Категория'))
+    elif re.search(r'перв\w* категори|бірінші санат', txt, re.I):
+        facts.append(('cat', 'Бірінші' if kk else 'Первая', 'Санат' if kk else 'Категория'))
+    elif re.search(r'втор\w* категори|екінші санат', txt, re.I):
+        facts.append(('cat', 'Екінші' if kk else 'Вторая', 'Санат' if kk else 'Категория'))
+    if re.search(r'кандидат медицин|медицина ғылымдарының кандидаты|PhD', txt, re.I):
+        facts.append(('deg', 'к.м.н.' if not kk else 'м.ғ.к.', 'Ғылыми дәреже' if kk else 'Учёная степень'))
+    if re.search(r'награжд|медал|грамот|марапатт|алғыс хат|төсбелгі|Алтын дәрігер|Отличник', txt, re.I):
+        facts.append(('award', 'Бар' if kk else 'Есть', 'Марапаттар' if kk else 'Награды'))
+    # split bio into prose and course list
+    prose_l, courses = [], []
+    in_courses = False
+    for l in bio:
+        l = re.sub(r'^[-–—•]\s*', '', l).strip()
+        if not l:
+            continue
+        if re.search(r'(курстар|курсам|курсы|біліктілікті арттыр|повышени\w* квалификац).{0,40}:\s*$', l, re.I) and len(l) < 140:
+            in_courses = True; continue
+        if in_courses or l.startswith('«') or re.match(r'^\d{1,2}[.\-]\d{1,2}', l):
+            courses.append(l); continue
+        prose_l.append(l)
+    edu = ''
+    for sent in re.split(r'(?<=[.!])\s+', ' '.join(prose_l)):
+        if re.search(r'Окончил|окончил|бітірген|бітірді|Выпускни|түлегі', sent):
+            edu = sent.strip(); break
+    head = 'Бөлімше меңгерушісі' if kk else 'Заведующая отделением'
+    ph = f'<img src="{photo}" alt="{esc(name)}">' if photo else f'<span>{esc(initials(name))}</span>'
+    chips = ''.join(f'<div class="pm-fact"><span class="pm-ic">{PI[k]}</span><div><b>{esc(v)}</b><small>{esc(lab)}</small></div></div>' for k, v, lab in facts)
+    out = [f'<div class="pm-head"><div class="pm-photo">{ph}</div><div class="pm-id">'
+           + (f'<span class="head-badge">{head}</span>' if is_head else '')
+           + f'<h2>{esc(name)}</h2><p class="pm-role">{esc(role)}</p></div></div>']
+    if chips:
+        out.append(f'<div class="pm-facts">{chips}</div>')
+    if edu:
+        out.append(f'<section class="pm-sec"><h3><span class="pm-ic">{PI["edu"]}</span>{"Білімі" if kk else "Образование"}</h3><p>{esc(edu)}</p></section>')
+    if prose_l:
+        ps = ''.join(f'<p>{esc(cap(x))}</p>' for x in prose_l)
+        out.append(f'<section class="pm-sec"><h3><span class="pm-ic">{PI["bio"]}</span>{"Өмірбаяны" if kk else "Биография"}</h3>{ps}</section>')
+    if courses:
+        li = ''.join(f'<li>{PI["course"]}<span>{esc(x)}</span></li>' for x in courses)
+        out.append(f'<section class="pm-sec"><h3><span class="pm-ic">{PI["deg"]}</span>{"Біліктілікті арттыру" if kk else "Повышение квалификации"}</h3><ul class="pm-courses">{li}</ul></section>')
+    if not bio:
+        out.append(f'<p class="muted">{"Өмірбаяны жақында қосылады." if kk else "Биография скоро появится."}</p>')
+    return ''.join(out)
+
 def dept_page(lang, key, url_part, tag, lead):
     t = T[lang]
     people = staff_from(page(url_part))
@@ -444,13 +509,21 @@ def dept_page(lang, key, url_part, tag, lead):
         if n == 0:   # на старом сайте у двух заведующих перепутаны подписи — даём нейтральную
             role = 'Бөлімше меңгерушісі' if lang == 'kk' else 'Заведующая отделением'
         badge = f'<span class="head-badge">{t["head"]}</span>' if n == 0 else ''
-        bio = f'<details><summary>{t["bio"]}</summary>{bio_html(pp["bio"])}</details>' if pp['bio'] else ''
-        cards.append(f'''<article class="person">{badge}
-  <div class="person-top"><div class="avatar">{(f'<img src="{zimg(photos[n])}" alt="{esc(pp[chr(110)+chr(97)+chr(109)+chr(101)])}" loading="lazy">' if n < len(photos) else esc(initials(pp['name'])))}</div>
-  <div><h3>{esc(pp['name'])}</h3><p class="role">{esc(cap(sentence(role)))}</p></div></div>{bio}</article>''')
+        name = pp['name']
+        role_t = cap(sentence(role))
+        photo = zimg(photos[n]) if n < len(photos) else None
+        av = f'<img src="{photo}" alt="{esc(name)}" loading="lazy">' if photo else esc(initials(name))
+        modal = person_modal(lang, name, role_t, photo, pp['bio'], n == 0)
+        more = 'Толығырақ' if lang == 'kk' else 'Подробнее'
+        cards.append(f'''<article class="person" tabindex="0" role="button" aria-haspopup="dialog" data-person>{badge}
+  <div class="person-top"><div class="avatar">{av}</div>
+  <div><h3>{esc(name)}</h3><p class="role">{esc(role_t)}</p></div></div>
+  <span class="person-more">{more} <span aria-hidden="true">›</span></span>
+  <template>{modal}</template></article>''')
     body = page_head(lang, t[key], lead, crumbs=[(t['depts'], 'index.html#departments')]) + f'''
 <section class="wrap"><h2 class="h2" style="padding-top:56px">{t['staff']}</h2>
-<div class="staff">{''.join(cards)}</div></section>'''
+<div class="staff">{''.join(cards)}</div></section>
+<dialog class="pmodal" aria-label="{t['bio']}"><button class="pm-close" type="button" aria-label="{'Жабу' if lang == 'kk' else 'Закрыть'}">×</button><div class="pm-body"></div></dialog>'''
     return body
 
 def doc_list(items, t):
