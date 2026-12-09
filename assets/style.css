@@ -361,3 +361,59 @@ body.pm-lock{overflow:hidden}
  .ab-ind{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .ab-chart:not(.in) .ab-bar-f{transform:none}}
+/* prices */
+.pr-top{display:grid;grid-template-columns:2fr 1fr;gap:20px;padding-top:56px}
+.pr-hero{background:linear-gradient(135deg,#0066CC,#2997FF);color:#fff;border-radius:28px;padding:32px}
+.pr-hero .tag{background:rgba(255,255,255,.18);color:#fff}
+.pr-hero .muted{color:rgba(255,255,255,.8);margin:16px 0 0}
+.pr-beds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.pr-bed{background:rgba(255,255,255,.12);border-radius:18px;padding:18px}
+.pr-bed span{display:block;font-size:15px;opacity:.9}
+.pr-bed b{display:block;font-size:34px;font-weight:700;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.pr-bed small,.pr-mini small,.pr-price small{font-size:.6em;font-weight:500;opacity:.75}
+.pr-side{display:grid;gap:20px}
+.pr-mini{background:var(--soft);border-radius:24px;padding:24px;display:flex;flex-direction:column}
+.pr-mini span{color:var(--ink2);font-size:15px}
+.pr-mini b{font-size:30px;font-weight:700;margin-top:6px}
+.pr-mini em{font-style:normal;color:var(--ink2);font-size:13px}
+.pr-tools{position:sticky;top:64px;z-index:5;background:#fff;padding-top:28px;padding-bottom:16px;margin-top:24px}
+.pr-search{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:0 16px;color:var(--ink2)}
+.pr-search input{flex:1;border:0;background:transparent;font:inherit;font-size:17px;padding:14px 0;color:var(--ink);outline:0}
+.pr-search:focus-within{box-shadow:0 0 0 3px rgba(0,102,204,.25)}
+.pr-chips{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px;scrollbar-width:none}
+.pr-chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:980px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.pr-chip:hover{border-color:#B0B0B5}
+.pr-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pr-body{padding-bottom:96px}
+.pr-sec{margin-top:36px;scroll-margin-top:200px}
+.pr-sec h2{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 12px}
+.pr-ico{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px}
+.pr-count{font-size:14px;font-weight:500;color:var(--ink2);background:var(--soft);border-radius:980px;padding:3px 10px}
+.pr-list{list-style:none;margin:0;padding:0;border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.pr-row{display:grid;grid-template-columns:1fr 130px 120px;gap:16px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.pr-row:first-child{border-top:0}
+.pr-row:hover{background:#FAFAFC}
+.pr-name{font-size:16px}
+.pr-unit{font-size:14px;color:var(--ink2)}
+.pr-price{text-align:right;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-ask{font-size:13px;font-weight:500;color:#B25000}
+.pr-sub .pr-name{padding-left:20px;color:var(--ink2);font-size:15px}
+.pr-sub .pr-name::before{content:"— "}
+.pr-sub .pr-price{font-size:15px;font-weight:500;color:var(--ink2)}
+.pr-none{text-align:center;color:var(--ink2);padding:48px 0;font-size:17px}
+.pr-foot{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.pr-scans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pr-scans img{width:100%;border-radius:10px;border:1px solid var(--line)}
+mark.pr-hl{background:#FFE58F;border-radius:3px;padding:0 1px}
+@media (max-width:800px){
+ .pr-top{grid-template-columns:1fr}
+ .pr-beds{grid-template-columns:1fr}
+ .pr-bed{display:flex;justify-content:space-between;align-items:baseline}
+ .pr-bed b{margin:0;font-size:26px}
+ .pr-side{grid-template-columns:1fr 1fr}
+ .pr-tools{top:56px}
+ .pr-row{grid-template-columns:1fr auto;gap:2px 12px;padding:12px 16px}
+ .pr-unit{grid-row:2;font-size:13px}
+ .pr-price{grid-row:1/3;grid-column:2}
+ .pr-scans{grid-template-columns:1fr 1fr}
+}

@@ -291,7 +291,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=17">
+<link rel="stylesheet" href="{root}assets/style.css?v=18">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
@@ -311,7 +311,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 {linksblock}
 {mapblock}
 {foot}
-<script src="{root}assets/app.js?v=10"></script>
+<script src="{root}assets/app.js?v=11"></script>
 </body>
 </html>'''
 
@@ -498,6 +498,60 @@ def person_modal(lang, name, role, photo, bio, is_head):
     if not bio:
         out.append(f'<p class="muted">{"Өмірбаяны жақында қосылады." if kk else "Биография скоро появится."}</p>')
     return ''.join(out)
+
+def prices_page(lang, t):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('prices_data', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prices_data.py'))
+    P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P)
+    kk = lang == 'kk'; li = 1 if kk else 0
+    tg = '₸'
+    fmt = lambda v: f'{v:,}'.replace(',', '\u00a0')
+    X = dict(
+        lead=('Ақылы медициналық қызметтер, кепілдік берілген көлемнен тыс. Бағалар теңгемен, ҚҚС қоса алғанда.' if kk else
+              'Платные медицинские услуги сверх гарантированного объёма. Цены в тенге, с учётом НДС.'),
+        bed_h='Стационарда оңалту, 1 төсек-күн' if kk else 'Реабилитация в стационаре, 1 койко-день',
+        bed_l='Емдеу, оңалту және тамақ' if kk else 'Восстановительное лечение и реабилитация',
+        acc='Күтушінің тұруы' if kk else 'Проживание сопровождающего', acc2='Күтушінің тамағы' if kk else 'Питание сопровождающего',
+        per_day='тәулігіне' if kk else 'в сутки',
+        search='Қызметті іздеу, мысалы: массаж' if kk else 'Найти услугу, например: массаж',
+        all='Барлығы' if kk else 'Все',
+        none='Ештеңе табылмады. Басқа сөзді көріңіз.' if kk else 'Ничего не нашлось. Попробуйте другое слово.',
+        ask='Бағасын нақтылаңыз' if kk else 'Цену уточняйте',
+        approved='Бас дәрігер 2026 жылғы 18 тамызда бекіткен.' if kk else 'Утверждено главным врачом 18 августа 2026 года.',
+        scans='Түпнұсқа прейскурант (сканерленген)' if kk else 'Оригинал прейскуранта (сканы)',
+        q='Сұрақтар бойынша' if kk else 'Вопросы по услугам и ценам',
+        n='услуг' if not kk else 'қызмет',
+    )
+    beds = ''.join(f'<div class="pr-bed"><span>{esc(b[li])}</span><b>{fmt(b[2])}<small> {tg}</small></b></div>' for b in P.BED_DAY)
+    chips = f'<button type="button" class="pr-chip on" data-cat="">{X["all"]}</button>' + ''.join(
+        f'<button type="button" class="pr-chip" data-cat="{g[0]}"><span aria-hidden="true">{g[3]}</span> {esc(g[2] if kk else g[1])}</button>' for g in P.GROUPS)
+    secs = []
+    for key, ru, kz, ico, items in P.GROUPS:
+        rows = []
+        for num, nr, nk, u, price in items:
+            name = nk if kk else nr
+            sub = ' pr-sub' if num == '' else ''
+            pr = f'<b class="pr-price">{fmt(price)}<small> {tg}</small></b>' if price else f'<span class="pr-price pr-ask">{X["ask"]}</span>'
+            rows.append(f'<li class="pr-row{sub}" data-q="{esc((nr + " " + nk).lower())}"><span class="pr-name">{esc(name)}</span><span class="pr-unit">{P.U[u][li]}</span>{pr}</li>')
+        secs.append(f'<section class="pr-sec" id="p-{key}" data-cat="{key}"><h2><span class="pr-ico" aria-hidden="true">{ico}</span>{esc(kz if kk else ru)}<span class="pr-count">{len([i for i in items if i[0] != ""])}</span></h2><ul class="pr-list">{"".join(rows)}</ul></section>')
+    scans = ''.join(f'<a href="{u}" data-lb><img src="{u}" alt="{X["scans"]} {i + 1}" loading="lazy"></a>' for i, u in enumerate(PRICE_IMG))
+    return page_head(lang, t['prices'], X['lead'], crumbs=[(t['patients'], 'hospitalization.html')]) + f'''
+<section class="wrap pr-top">
+  <div class="pr-hero"><span class="tag">{X['bed_h']}</span><div class="pr-beds">{beds}</div><p class="muted">{X['bed_l']}</p></div>
+  <div class="pr-side">
+    <div class="pr-mini"><span>{X['acc']}</span><b>525<small> {tg}</small></b><em>{X['per_day']}</em></div>
+    <div class="pr-mini"><span>{X['acc2']}</span><b>3&nbsp;722<small> {tg}</small></b><em>{X['per_day']}</em></div>
+  </div>
+</section>
+<section class="wrap pr-tools">
+  <label class="pr-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="{X['search']}" aria-label="{X['search']}" data-pr-q></label>
+  <div class="pr-chips" role="group">{chips}</div>
+</section>
+<div class="wrap pr-body">{"".join(secs)}<p class="pr-none" hidden>{X['none']}</p>
+  <div class="pr-foot"><p class="muted">{X['approved']} {X['q']}: <a href="tel:{PHONE_TEL}">{PHONE}</a></p>
+  <details class="ab-more" style="margin:16px 0 0;max-width:none"><summary style="text-align:left">{X['scans']}</summary><div class="pr-scans">{scans}</div></details></div>
+</div>
+<dialog class="lb" aria-label="{X['scans']}"><button class="pm-close" type="button" aria-label="×">×</button><img alt=""></dialog>'''
 
 def dept_page(lang, key, url_part, tag, lead):
     t = T[lang]
@@ -744,8 +798,7 @@ def build(lang):
     files['osms'] = (t['osms_full'], page_head(lang, t['osms_full'], crumbs=[(t['patients'], 'hospitalization.html')]) + f'<div class="wrap"><div class="prose">{prose(op[1:] if is_heading(op[0]) else op)}</div></div>')
 
     # prices
-    pics = ''.join(f'<a href="{u}" target="_blank" rel="noopener"><img src="{u}" alt="{t["prices"]}, {i + 1}" loading="lazy"></a>' for i, u in enumerate(PRICE_IMG))
-    files['prices'] = (t['prices'], page_head(lang, t['prices'], t['prices_note'], crumbs=[(t['patients'], 'hospitalization.html')]) + f'<div class="wrap price-pics">{pics}</div>')
+    files['prices'] = (t['prices'], prices_page(lang, t))
 
     # documents
     cl = titles_after_header(page('ru/КОРПОРАТИВНЫЕ-ДОКУМЕНТЫ' if lang == 'ru' else '/КОРПОРАТИВТІК-ҚҰЖАТТАР'))

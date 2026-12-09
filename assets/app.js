@@ -77,3 +77,20 @@
   document.addEventListener('click',function(e){var a=e.target.closest('[data-lb]');if(!a)return;e.preventDefault();im.src=a.getAttribute('href');im.alt=(a.querySelector('img')||{}).alt||'';lb.showModal?lb.showModal():lb.setAttribute('open','');});
   lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.pm-close'))lb.close();});
 })();
+/* прейскурант: поиск и фильтр */
+(function(){
+  var q=document.querySelector('[data-pr-q]');if(!q)return;
+  var secs=document.querySelectorAll('.pr-sec'),chips=document.querySelectorAll('.pr-chip'),none=document.querySelector('.pr-none'),cat='';
+  function apply(){
+    var v=q.value.trim().toLowerCase(),any=false;
+    secs.forEach(function(s){
+      var vis=0,okCat=!cat||s.dataset.cat===cat;
+      s.querySelectorAll('.pr-row').forEach(function(r){var m=okCat&&(!v||r.dataset.q.indexOf(v)>-1);r.hidden=!m;if(m)vis++;});
+      s.hidden=!vis;if(vis)any=true;
+    });
+    none.hidden=any;
+  }
+  q.addEventListener('input',apply);
+  chips.forEach(function(c){c.addEventListener('click',function(){cat=c.dataset.cat;chips.forEach(function(x){x.classList.toggle('on',x===c);});apply();
+    var top=document.querySelector('.pr-body').getBoundingClientRect().top+scrollY-210;if(scrollY>top)scrollTo({top:top,behavior:'smooth'});});});
+})();
