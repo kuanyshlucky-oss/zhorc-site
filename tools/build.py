@@ -652,7 +652,7 @@ def build(lang):
         'vision': '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
         'goals': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     }
-    mvv_txt = {'mission': ' '.join(L[i_mis + 1:i_vis]), 'vision': ' '.join(L[i_vis + 1:i_goal]), 'goals': ' '.join(L[i_goal + 1:])}
+    mvv_txt = {'mission': ' '.join(L[i_mis + 1:i_vis]).replace('с целью снижение', 'с целью снижения'), 'vision': ' '.join(L[i_vis + 1:i_goal]).replace('Казахстанепо', 'Казахстане по'), 'goals': ' '.join(L[i_goal + 1:])}
     mvv = ''.join(f'<article class="ab-val rv"><span class="ab-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{MI[k]}</svg></span><h3>{t[k]}</h3><p>{esc(mvv_txt[k])}</p></article>' for k in ('mission', 'vision', 'goals'))
     tl = ''.join(f'<li class="rv"><div class="tl-year">{y}<small>{d}</small></div><div class="tl-dot" aria-hidden="true"></div><div class="tl-card"><h3>{esc(h)}</h3><p>{esc(x)}</p></div></li>' for y, d, h, x in TL)
     gal = ''.join(f'<a class="ab-g{i}" href="{zimg(x)}" data-lb><img src="{zimg(x)}" alt="{t["about"]}" loading="lazy"></a>' for i, x in enumerate(ABOUT_IMG))
