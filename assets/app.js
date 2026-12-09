@@ -228,11 +228,12 @@
   var inp=dlg.querySelector('[data-sq]'),ul=dlg.querySelector('.sres'),here=dlg.dataset.here||'',data=null,loading=null;
   var KZ={'ә':'а','і':'и','ң':'н','ғ':'г','ү':'у','ұ':'у','қ':'к','ө':'о','һ':'х','ё':'е','й':'и'};
   function norm(s){return s.toLowerCase().replace(/[әіңғүұқөһёй]/g,function(c){return KZ[c];});}
+  function stem(t){return t.length>5?t.slice(0,t.length-(t.length>7?2:1)):t;}
   function load(){if(data||loading)return loading;loading=fetch(dlg.dataset.idx).then(function(r){return r.json();}).then(function(j){data=j.map(function(d){d.n=norm(d.t+' '+d.x);d.nt=norm(d.t);return d;});}).catch(function(){data=[];});return loading;}
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function snip(d,toks){var nx=norm(d.x),i=-1;for(var k=0;k<toks.length&&i<0;k++)i=nx.indexOf(toks[k]);if(i<0)return d.x.slice(0,140)+'…';var a=Math.max(0,i-60);return (a?'…':'')+d.x.slice(a,a+170)+'…';}
   function hl(s,toks){var out=esc(s);toks.forEach(function(t){if(t.length<2)return;var n=norm(out),i=n.indexOf(t);if(i>-1)out=out.slice(0,i)+'<mark class="pr-hl">'+out.slice(i,i+t.length)+'</mark>'+out.slice(i+t.length);});return out;}
-  function run(){var v=inp.value.trim();if(!v){ul.innerHTML='';return;}var toks=norm(v).split(/\s+/).filter(Boolean);
+  function run(){var v=inp.value.trim();if(!v){ul.innerHTML='';return;}var toks=norm(v).split(/\s+/).filter(Boolean).map(stem);
     load().then(function(){var res=data.map(function(d){var sc=0;for(var i=0;i<toks.length;i++){var t=toks[i];if(d.n.indexOf(t)<0)return null;sc+=(d.nt.indexOf(t)>-1?10:1);}if(d.u.indexOf('news/')===0)sc-=0.5;return {d:d,s:sc};}).filter(Boolean).sort(function(a,b){return b.s-a.s;}).slice(0,12);
       ul.innerHTML=res.length?res.map(function(r){var d=r.d;return '<li><a href="'+here+d.u+'"><b>'+hl(d.t,toks)+'</b><small>'+hl(snip(d,toks),toks)+'</small></a></li>';}).join(''):'<li class="empty">'+ul.dataset.empty+'</li>';});}
   var tm;inp.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,120);});
@@ -248,7 +249,7 @@
   var KZ={'ә':'а','і':'и','ң':'н','ғ':'г','ү':'у','ұ':'у','қ':'к','ө':'о','һ':'х','ё':'е','й':'и'};
   function norm(s){return s.toLowerCase().replace(/[әіңғүұқөһёй]/g,function(c){return KZ[c];});}
   cards.forEach(function(c){c._n=norm(c.textContent);});
-  q.addEventListener('input',function(){var t=norm(q.value.trim()).split(/\s+/).filter(Boolean),n=0;cards.forEach(function(c){var m=t.every(function(x){return c._n.indexOf(x)>-1;});c.style.display=m?'':'none';if(m)n++;});none.hidden=n>0;});
+  q.addEventListener('input',function(){var t=norm(q.value.trim()).split(/\s+/).filter(Boolean).map(function(x){return x.length>5?x.slice(0,x.length-(x.length>7?2:1)):x;}),n=0;cards.forEach(function(c){var m=t.every(function(x){return c._n.indexOf(x)>-1;});c.style.display=m?'':'none';if(m)n++;});none.hidden=n>0;});
 })();
 /* Форма обращения → письмо */
 (function(){
