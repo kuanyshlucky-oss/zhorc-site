@@ -32,7 +32,7 @@ T = {
    adult='Ересектерді оңалту бөлімшесі', child='Балаларды оңалту бөлімшесі', med='Медициналық оңалту бөлімшесі',
    hosp='Емдеуге жатқызу үшін қажетті құжаттар', rules='Медициналық оңалтуды көрсету қағидалары', osms='МӘМС', osms_full='Міндетті әлеуметтік медициналық сақтандыру',
    prices='Бағалар тізімі', corp='Корпоративтік құжаттар', anti='Сыбайлас жемқорлыққа қарсы іс-қимыл', proc='Мемлекеттік сатып алулар',
-   address='080014, Тараз қ., Ұлтанбаев к-сі, 111', city='Жамбыл облысы, Қазақстан Республикасы', phone_l='Қабылдау бөлмесі', fax_l='Факс', proc_l='Сатып алу бөлімі', mail_l='E-mail',
+   address='080014, Тараз қ., Ұлтанбаев к-сі, 111', city='Жамбыл облысы, Қазақстан Республикасы', phone_l='Қабылдау бөлмесі', hours_h='Жұмыс уақыты', hours='Дс–Жм 08:00–18:00', lunch='Түскі үзіліс 13:00–14:00', wknd='Сб–Жс демалыс', hours_s='Дс–Жм 08:00–18:00, үзіліс 13:00–14:00', fax_l='Факс', proc_l='Сатып алу бөлімі', mail_l='E-mail',
    useful='Пайдалы сілтемелер', centre='Орталық', more='Толығырақ', all_news='Барлық жаңалықтар', back='Артқа', open_pdf='PDF ашу', nofile='Файл сайтта жоқ',
    bio='Өмірбаяны', head='Меңгеруші', staff='Бөлімше мамандары', beds='төсек',
    hero_h='Қалпына келтіру.<br>Қадам сайын.', hero_l='Ересектер мен балаларға 2 және 3-кезеңдегі медициналық оңалту: неврология, травматология және ортопедия, кардиология.',
@@ -67,7 +67,7 @@ T = {
    adult='Отделение взрослой реабилитации', child='Отделение детской реабилитации', med='Отделение медицинской реабилитации',
    hosp='Документы для госпитализации', rules='Правила оказания медицинской реабилитации', osms='ОСМС', osms_full='Обязательное социальное медицинское страхование',
    prices='Прейскурант цен', corp='Корпоративные документы', anti='Противодействие коррупции', proc='Государственные закупки',
-   address='080014, г. Тараз, ул. Ултанбаева, 111', city='Жамбылская область, Республика Казахстан', phone_l='Приёмная', fax_l='Факс', proc_l='Отдел закупок', mail_l='E-mail',
+   address='080014, г. Тараз, ул. Ултанбаева, 111', city='Жамбылская область, Республика Казахстан', phone_l='Приёмная', hours_h='Режим работы', hours='Пн–Пт 08:00–18:00', lunch='Перерыв 13:00–14:00', wknd='Сб–Вс выходной', hours_s='Пн–Пт 08:00–18:00, перерыв 13:00–14:00', fax_l='Факс', proc_l='Отдел закупок', mail_l='E-mail',
    useful='Полезные ссылки', centre='Центр', more='Подробнее', all_news='Все новости', back='Назад', open_pdf='Открыть PDF', nofile='Файла нет на сайте',
    bio='Биография', head='Заведующая', staff='Специалисты отделения', beds='коек',
    hero_h='Восстановление.<br>Шаг за шагом.', hero_l='Медицинская реабилитация 2-го и 3-го этапа для взрослых и детей: неврология, травматология и ортопедия, кардиология.',
@@ -257,7 +257,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
     foot = f'''
 <footer class="footer">
   <div class="wrap cols">
-    <div><b>{t['contacts']}</b><span>{t['address']}</span><span>{t['phone_l']}: <a href="tel:{PHONE_TEL}">{PHONE}</a></span><span>{t['fax_l']}: {FAX}</span><span>{t['proc_l']}: {PROC_PHONE}</span><a href="mailto:{MAIL}">{MAIL}</a></div>
+    <div><b>{t['contacts']}</b><span>{t['address']}</span><span>{t['phone_l']}: <a href="tel:{PHONE_TEL}">{PHONE}</a></span><span>{t['hours_s']}</span><span>{t['fax_l']}: {FAX}</span><span>{t['proc_l']}: {PROC_PHONE}</span><a href="mailto:{MAIL}">{MAIL}</a></div>
     <div><b>{t['patients']}</b><a href="{h('hospitalization')}">{t['hosp']}</a><a href="{h('rules')}">{t['rules']}</a><a href="{h('osms')}">{t['osms_full']}</a><a href="{h('prices')}">{t['prices']}</a></div>
     <div><b>{t['centre']}</b><a href="{h('about')}">{t['about']}</a><a href="{h('documents')}">{t['corp']}</a><a href="{h('anticorruption')}">{t['anti']}</a><a href="{h('procurement')}">{t['proc']}</a><a href="{h('media')}">{t['media']}</a></div>
     <div><b>{t['useful']}</b>{''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in USEFUL)}</div>
@@ -273,7 +273,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
   <div class="car-dots" aria-hidden="true"></div>
 </div></section>'''
     mapblock = f'''<section class="map-sec"><div class="wrap">
-  <div class="map-head"><div><h2 class="h2" style="font-size:32px">{t['find']}</h2><p class="muted" style="margin-top:6px">{t['address']} · <a href="tel:{PHONE_TEL}">{PHONE}</a></p></div>
+  <div class="map-head"><div><h2 class="h2" style="font-size:32px">{t['find']}</h2><p class="muted" style="margin-top:6px">{t['address']} · <a href="tel:{PHONE_TEL}">{PHONE}</a><br>{t['hours_s']}</p></div>
   <div class="btns"><a class="btn" href="{GIS_FIRM}" target="_blank" rel="noopener">{t['open2gis']}</a><a class="btn ghost" href="{GIS_ROUTE}" target="_blank" rel="noopener">{t['route2gis']} ›</a></div></div>
   <div class="map"><iframe title="{t['find']} — 2ГИС" loading="lazy" src="{GIS_WIDGET}"></iframe></div>
 </div></section>'''
@@ -291,7 +291,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=20">
+<link rel="stylesheet" href="{root}assets/style.css?v=21">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
@@ -311,7 +311,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 {linksblock}
 {mapblock}
 {foot}
-<script src="{root}assets/app.js?v=13"></script>
+<script src="{root}assets/app.js?v=14"></script>
 </body>
 </html>'''
 
@@ -814,7 +814,6 @@ def build(lang):
         f'<div class="wrap"><div class="prose"><h2>{t["proc_info"]}</h2>{prose(pl)}</div></div>')
 
     # media
-    vids = ''.join(f'<li><span class="nofile"><span class="ico" aria-hidden="true">▶</span><span class="t">{esc(v)}</span></span></li>' for v in VIDEOS)
     SOC_ICON = {
         'Instagram': ('#E1306C', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>'),
         'Facebook': ('#1877F2', '<svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>'),
@@ -824,9 +823,37 @@ def build(lang):
                'ru': {'Instagram': 'Фото и новости', 'Facebook': 'Новости и объявления', 'YouTube': 'Наш видеоканал'}}[lang]
     go = 'Өту' if lang == 'kk' else 'Перейти'
     soc = ''.join(f'<a class="card soft-card soc-card" href="{u}" target="_blank" rel="noopener"><span class="soc-ico" style="background:{SOC_ICON[n][0]}" aria-hidden="true">{SOC_ICON[n][1]}</span><h3>{n}</h3><p>{soc_sub[n]}</p><span class="btn small">{go} ↗</span></a>' for n, u in SOCIAL)
+    kk = lang == 'kk'
+    MP4 = [('gallery/ADILETGov.mp4', '', 'ADILETGov', 'ADILETGov'), ('gallery/ADILETGov қаз.mp4', '', 'ADILETGov (қазақша)', 'ADILETGov (на казахском)'),
+           ('gallery/Қызылша (корь).mp4', 'gallery/get.jpg', 'Қызылша', 'Корь'), ('gallery/Диспорт.mp4', 'gallery/get (1).jpg', 'Диспорт', 'Диспорт'),
+           ('gallery/Эрготерапияның мақсаты.mp4', 'gallery/get (4).jpg', 'Эрготерапияның мақсаты', 'Цель эрготерапии'),
+           ('gallery/Эрготерапи́я.mp4', 'gallery/get (3).jpg', 'Эрготерапия', 'Эрготерапия'),
+           ('gallery/Комплекс Б.mp4', 'gallery/snapinsta.jpg', 'Б кешені', 'Комплекс Б'),
+           ('gallery/Емдік дене шынықтыру (ЕДШ),.mp4', 'gallery/get (5).jpg', 'Емдік дене шынықтыру (ЕДШ)', 'Лечебная физкультура (ЛФК)'),
+           ('gallery/WhatsApp Video 2023-09-29 at 11.11.53-ts1695965996.mp4', '', 'Орталық өмірінен, 29.09.2023', 'Из жизни центра, 29.09.2023'),
+           ('gallery/WhatsApp Video 2023-10-11 at 11.58.18-ts1698654787.mp4', '', 'Орталық өмірінен, 11.10.2023', 'Из жизни центра, 11.10.2023'),
+           ('gallery/video_2024-06-13_16-48-06.mp4', '', 'Орталық өмірінен, 13.06.2024', 'Из жизни центра, 13.06.2024'),
+           ('gallery/video_2024-06-13_16-54-08.mp4', '', 'Орталық өмірінен, 13.06.2024 (2)', 'Из жизни центра, 13.06.2024 (2)')]
+    YT = [('jwl9bkH9EeM', '2026 жылдан бастап МӘМС бірнеше созылмалы ауруды қамтиды') if kk else ('L8HTxFVNWWM', 'С 2026 года ОСМС покрывает больше хронических заболеваний'),
+          ('Io9VcMDE3Ik', 'Қыстағы оңалту орталығы' if kk else 'Реабилитационный центр зимой'),
+          ('fqIslbCayKk', 'Интернеттегі қауіпсіздік') if kk else ('__MyemUOP-A', 'Безопасность в интернете'),
+          ('AKrUCbXdlFo', 'Қызметкерлер жұмыс күнін таңғы жаттығудан бастайды' if kk else 'Сотрудники начинают день с утренней зарядки'),
+          ('1J1lD5nobmU', 'Dari KZ') if kk else ('vI6H7HcXOyY', 'Dari KZ'),
+          ('qI-EZIcYuuo', 'DariKz нұсқаулығы') if kk else ('tCCDywrPl0k', 'Инструкция DariKz')]
+    IG = 'C39YiVctoIh C3-QwLwM3Oy C4xm3_vM5vn C5ndge2MBYT C6Imi5-sAZ4 C6ikh_vsRui C7BtviHMWu0 C4qBebrsnSw C3mnd71smXW C4c4e3rsQAE C4su7wwsx-0 C5VeVzdsw_U C6WL2TzM7Ul C679waqsyWP C7Q5n7qsmMY C57wMg-s7ap'.split()
+    M = dict(yt='YouTube-арнадан' if kk else 'С нашего YouTube-канала', own='Орталық бейнелері' if kk else 'Видео центра',
+             ig='Instagram-дағы жазбалар' if kk else 'Публикации в Instagram', more='Тағы көрсету' if kk else 'Показать ещё',
+             all_yt='Барлық бейнелер YouTube-та ↗' if kk else 'Все видео на YouTube ↗', play='Ойнату' if kk else 'Смотреть')
+    yt_url = dict(SOCIAL)['YouTube']
+    ig_url = dict(SOCIAL)['Instagram']
+    yt = ''.join(f'<figure class="md-card"><button type="button" class="yt-lite" data-yt="{vid}" aria-label="{M["play"]}: {esc(title)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"></span></button><figcaption>{esc(title)}</figcaption></figure>' for vid, title in YT)
+    own = ''.join(f'<figure class="md-card"><video controls preload="none" playsinline{(f" poster=" + chr(34) + zimg(po) + chr(34)) if po else ""}><source src="{zimg(src)}" type="video/mp4"></video><figcaption>{esc(tk if kk else tr)}</figcaption></figure>' for src, po, tk, tr in MP4)
+    ig = ''.join(f'<div class="ig-card{" ig-more" if i >= 6 else ""}"><iframe src="https://www.instagram.com/p/{c}/embed" loading="lazy" title="Instagram {i + 1}" allowtransparency="true"></iframe></div>' for i, c in enumerate(IG))
     files['media'] = (t['media'], page_head(lang, t['media_h'], t['media_l']) +
         f'<div class="wrap" style="padding:56px 24px 0"><div class="grid">{soc}</div></div>'
-        f'<div class="wrap" style="padding:56px 24px 96px"><h2 class="h2" style="font-size:30px;margin-bottom:20px">{t["videos"]}</h2><ul class="doc-list">{vids}</ul></div>')
+        f'<section class="wrap md-sec"><div class="map-head"><h2 class="h2" style="font-size:30px">{M["yt"]}</h2><a class="btn ghost" href="{yt_url}" target="_blank" rel="noopener">{M["all_yt"]}</a></div><div class="md-grid">{yt}</div></section>'
+        f'<section class="wrap md-sec"><h2 class="h2" style="font-size:30px;margin-bottom:20px">{M["own"]}</h2><div class="md-grid">{own}</div></section>'
+        f'<section class="wrap md-sec" style="padding-bottom:96px"><div class="map-head"><h2 class="h2" style="font-size:30px">{M["ig"]}</h2><a class="btn ghost" href="{ig_url}" target="_blank" rel="noopener">Instagram ↗</a></div><div class="ig-grid">{ig}</div><p style="text-align:center;margin-top:24px"><button type="button" class="btn" data-ig-more>{M["more"]}</button></p></section>')
 
     # news
     cards = ''.join(f'''<a class="news-card" href="news/{i + 1}.html">{cover(i)}<span class="date">{DATES.get(i, '')}</span><h3>{esc(n['title'])}</h3><p>{esc(excerpt(n['lines']))}</p></a>''' for i, n in enumerate(news))
@@ -843,6 +870,7 @@ def build(lang):
 <div class="wrap contact-grid">
   <div class="card soft-card"><span class="tag">{t['addr_h']}</span><h3>{t['address']}</h3><p>{t['city']}</p><p><b style="color:var(--ink)">{t['branch']}:</b> {t['branch_addr']}</p></div>
   <div class="card soft-card"><span class="tag">{t['phones']}</span><h3><a href="tel:{PHONE_TEL}" style="color:var(--ink)">{PHONE}</a></h3><p>{t['phone_l']}</p><p>{t['fax_l']}: {FAX}<br>{t['proc_l']}: {PROC_PHONE}</p></div>
+  <div class="card soft-card"><span class="tag">{t['hours_h']}</span><h3>{t['hours']}</h3><p>{t['lunch']}<br>{t['wknd']}</p></div>
   <div class="card soft-card"><span class="tag">{t['write']}</span><h3><a href="mailto:{MAIL}" style="color:var(--ink)">{MAIL}</a></h3><p>{t['social']}: {', '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)}</p></div>
 </div>'''
     files['contacts'] = (t['contacts'], contacts)

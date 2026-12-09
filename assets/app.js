@@ -149,3 +149,11 @@
   chips.forEach(function(c){c.addEventListener('click',function(){cat=c.dataset.cat;chips.forEach(function(x){x.classList.toggle('on',x===c);});apply();
     var top=document.querySelector('.pr-body').getBoundingClientRect().top+scrollY-210;if(scrollY>top)scrollTo({top:top,behavior:'smooth'});});});
 })();
+/* медиа: YouTube по клику, Instagram «показать ещё» */
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.yt-lite');
+    if(b&&!b.querySelector('iframe')){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.appendChild(f);}
+    var m=e.target.closest('[data-ig-more]');if(m){document.querySelector('.ig-grid').classList.add('all');}
+  });
+})();
