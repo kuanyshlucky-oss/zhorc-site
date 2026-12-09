@@ -847,13 +847,12 @@ def build(lang):
     yt_url = dict(SOCIAL)['YouTube']
     ig_url = dict(SOCIAL)['Instagram']
     yt = ''.join(f'<figure class="md-card"><button type="button" class="yt-lite" data-yt="{vid}" aria-label="{M["play"]}: {esc(title)}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"></span></button><figcaption>{esc(title)}</figcaption></figure>' for vid, title in YT)
-    own = ''.join(f'<figure class="md-card"><video controls preload="none" playsinline{(f" poster=" + chr(34) + zimg(po) + chr(34)) if po else ""}><source src="{zimg(src)}" type="video/mp4"></video><figcaption>{esc(tk if kk else tr)}</figcaption></figure>' for src, po, tk, tr in MP4)
+    own = ''.join(f'<figure class="md-card"><video controls preload="metadata" playsinline{(f" poster=" + chr(34) + zimg(po) + chr(34)) if po else ""}><source src="{zimg(src)}#t=0.5" type="video/mp4"></video><figcaption>{esc(tk if kk else tr)}</figcaption></figure>' for src, po, tk, tr in MP4)
     ig = ''.join(f'<div class="ig-card{" ig-more" if i >= 6 else ""}"><iframe src="https://www.instagram.com/p/{c}/embed" loading="lazy" title="Instagram {i + 1}" allowtransparency="true"></iframe></div>' for i, c in enumerate(IG))
     files['media'] = (t['media'], page_head(lang, t['media_h'], t['media_l']) +
         f'<div class="wrap" style="padding:56px 24px 0"><div class="grid">{soc}</div></div>'
         f'<section class="wrap md-sec"><div class="map-head"><h2 class="h2" style="font-size:30px">{M["yt"]}</h2><a class="btn ghost" href="{yt_url}" target="_blank" rel="noopener">{M["all_yt"]}</a></div><div class="md-grid">{yt}</div></section>'
-        f'<section class="wrap md-sec"><h2 class="h2" style="font-size:30px;margin-bottom:20px">{M["own"]}</h2><div class="md-grid">{own}</div></section>'
-        f'<section class="wrap md-sec" style="padding-bottom:96px"><div class="map-head"><h2 class="h2" style="font-size:30px">{M["ig"]}</h2><a class="btn ghost" href="{ig_url}" target="_blank" rel="noopener">Instagram ↗</a></div><div class="ig-grid">{ig}</div><p style="text-align:center;margin-top:24px"><button type="button" class="btn" data-ig-more>{M["more"]}</button></p></section>')
+        f'<section class="wrap md-sec"><h2 class="h2" style="font-size:30px;margin-bottom:20px">{M["own"]}</h2><div class="md-grid">{own}</div></section>'        f'<div style="height:96px"></div>')
 
     # news
     cards = ''.join(f'''<a class="news-card" href="news/{i + 1}.html">{cover(i)}<span class="date">{DATES.get(i, '')}</span><h3>{esc(n['title'])}</h3><p>{esc(excerpt(n['lines']))}</p></a>''' for i, n in enumerate(news))
