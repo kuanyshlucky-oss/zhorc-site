@@ -291,7 +291,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=16">
+<link rel="stylesheet" href="{root}assets/style.css?v=17">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
@@ -311,7 +311,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 {linksblock}
 {mapblock}
 {foot}
-<script src="{root}assets/app.js?v=9"></script>
+<script src="{root}assets/app.js?v=10"></script>
 </body>
 </html>'''
 
@@ -615,12 +615,87 @@ def build(lang):
     if lang == 'kk': rows[0] = (rows[0][0], '270', '240', '240 (қазаннан бастап — 150)')
     tbl = '<div class="table-box"><table><thead><tr><th></th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th></tr></thead><tbody>' + \
           ''.join(f'<tr><td>{esc(r[0])}</td><td class="num">{r[1]}</td><td class="num">{r[2]}</td><td class="num">{r[3]}</td></tr>' for r in rows) + '</tbody></table></div>'
-    mvv = f'''<div class="mvv">
-  <div class="card soft-card"><span class="tag">{t['mission']}</span><p style="color:var(--ink)">{esc(' '.join(L[i_mis + 1:i_vis]))}</p></div>
-  <div class="card soft-card"><span class="tag">{t['vision']}</span><p style="color:var(--ink)">{esc(' '.join(L[i_vis + 1:i_goal]))}</p></div>
-  <div class="card soft-card"><span class="tag">{t['goals']}</span><p style="color:var(--ink)">{esc(' '.join(L[i_goal + 1:]))}</p></div></div>'''
-    about = page_head(lang, t['about'], t['hero_l']) + f'''<div class="wrap"><div class="prose" style="max-width:none">
-{mvv}<div class="gallery">{''.join(f'<a href="{zimg(x)}" target="_blank" rel="noopener"><img src="{zimg(x)}" alt="{t[chr(97)+chr(98)+chr(111)+chr(117)+chr(116)]}" loading="lazy"></a>' for x in ABOUT_IMG)}</div><h2>{t['history']}</h2><div style="max-width:820px">{prose(hist)}</div><h2>{t['indicators']}</h2>{tbl}</div></div>'''
+    kk = lang == 'kk'
+    A = dict(
+        kicker='Біз туралы' if kk else 'О нас',
+        h='Қозғалысты, күшті және<br>сенімді қайтарамыз' if kk else 'Возвращаем движение,<br>силы и уверенность',
+        lead=('1996 жылдан бері Жамбыл облысының ересектері мен балаларына медициналық оңалту көмегін көрсетеміз.' if kk else
+              'С 1996 года помогаем взрослым и детям Жамбылской области восстановиться после болезней и травм.'),
+        s1='жыл тәжірибе' if kk else 'лет опыта', s2='төсек' if kk else 'коек', s3='2025 жылы емделді' if kk else 'пролечено в 2025 году', s4='оңалту бейіні' if kk else 'профиля реабилитации',
+        values='Біз неге сенеміз' if kk else 'Во что мы верим',
+        tl='Тарих' if kk else 'Путь центра',
+        tl_l='Ана мен бала орталығынан облыстық оңалту орталығына дейін.' if kk else 'От центра «Материнство и детство» к областному реабилитационному центру.',
+        gal='Орталық суреттерде' if kk else 'Центр в фотографиях',
+        ind_l='Соңғы үш жылдағы негізгі көрсеткіштер.' if kk else 'Ключевые цифры за последние три года.',
+        total='Барлығы емделгендер' if kk else 'Всего пролечено',
+        full='Толық тарихы' if kk else 'Подробная история',
+        cta_h='Емделуге жазылғыңыз келе ме?' if kk else 'Хотите пройти реабилитацию?',
+        cta_l='Емдеуге жатқызу тәртібі мен қажетті құжаттар тізімімен танысыңыз.' if kk else 'Узнайте порядок госпитализации и список документов.',
+        cta_b='Қалай түсуге болады' if kk else 'Как попасть на лечение',
+    )
+    TL = [
+        ('1996', '10 сәуір' if kk else '10 апреля', '«Ана мен баланы аялау» орталығы ашылды' if kk else 'Открыт центр «Материнство и детство»',
+         ('С.А. Назарбаеваның қатысуымен ашылды. Жүкті әйелдерге, балаларға және аналарға, әсіресе шалғай ауылдардан, аз қамтылған және көп балалы отбасылардан көмек көрсетті.' if kk else
+          'Открыт при участии С.А. Назарбаевой. Помогал беременным женщинам, детям и мамам, прежде всего из отдалённых сёл, малообеспеченных и многодетных семей.')),
+        ('2020', 'қаңтар' if kk else 'январь', 'Оңалтуға бағыт' if kk else 'Поворот к реабилитации',
+         ('Орталық ересектер мен балаларды сауықтыру, қалпына келтіру және мүгедектіктің алдын алу бойынша жұмысты бастады.' if kk else
+          'Центр начал восстанавливать утраченные функции у взрослых и детей, снижать риск инвалидности и закреплять результат предыдущего этапа лечения.')),
+        ('2021', 'сәуір' if kk else 'апрель', '«Жамбыл облыстық оңалту орталығы»' if kk else '«Жамбылский областной реабилитационный центр»',
+         ('Облыс әкімдігінің №72 қаулысымен қайта аталды. Негізгі бейін — халыққа медициналық оңалту қызметтері.' if kk else
+          'Переименован постановлением акимата области №72. Основной профиль — медицинская реабилитация для населения.')),
+        ('2025', 'бүгін' if kk else 'сегодня', 'Үш бөлімше, 3 183 пациент' if kk else 'Три отделения, 3 183 пациента',
+         ('Ересектер мен балаларды оңалту бөлімшелері және медициналық оңалту бөлімшесі. 2025 жылы орталықта 3 183 адам емделді.' if kk else
+          'Отделения взрослой и детской реабилитации и отделение медицинской реабилитации. За 2025 год у нас пролечились 3 183 человека.')),
+    ]
+    MI = {
+        'mission': '<path d="M12 21s-7-4.5-7-11a4 4 0 017-2.6A4 4 0 0119 10c0 6.5-7 11-7 11z"/>',
+        'vision': '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+        'goals': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    }
+    mvv_txt = {'mission': ' '.join(L[i_mis + 1:i_vis]), 'vision': ' '.join(L[i_vis + 1:i_goal]), 'goals': ' '.join(L[i_goal + 1:])}
+    mvv = ''.join(f'<article class="ab-val rv"><span class="ab-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{MI[k]}</svg></span><h3>{t[k]}</h3><p>{esc(mvv_txt[k])}</p></article>' for k in ('mission', 'vision', 'goals'))
+    tl = ''.join(f'<li class="rv"><div class="tl-year">{y}<small>{d}</small></div><div class="tl-dot" aria-hidden="true"></div><div class="tl-card"><h3>{esc(h)}</h3><p>{esc(x)}</p></div></li>' for y, d, h, x in TL)
+    gal = ''.join(f'<a class="ab-g{i}" href="{zimg(x)}" data-lb><img src="{zimg(x)}" alt="{t["about"]}" loading="lazy"></a>' for i, x in enumerate(ABOUT_IMG))
+    totals = [(2023, 3449), (2024, 3290), (2025, 3183)]
+    bars = ''.join(f'<div class="ab-bar"><span class="ab-bar-v"><b data-count="{v}">{v:,}</b></span><span class="ab-bar-f" style="--h:{v / 3449 * 100:.1f}%"></span><span class="ab-bar-y">{y}</span></div>'.replace(',', ' ') for y, v in totals)
+    about = f'''<section class="ab-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="breadcrumbs"><a href="index.html">{t['home']}</a></nav>
+  <p class="eyebrow">{A['kicker']}</p>
+  <h1 class="h-hero">{A['h']}</h1>
+  <p class="lead">{A['lead']}</p>
+</div>
+<div class="wrap"><div class="ab-cover"><img src="{zimg(HERO_IMG)}" alt="{t['hero_pic']}"></div></div></section>
+<section class="section" style="padding:72px 0"><div class="wrap stats">
+  <div class="stat"><b data-count="30">30</b><span>{A['s1']}</span></div>
+  <div class="stat"><b data-count="150">150</b><span>{A['s2']}</span></div>
+  <div class="stat"><b data-count="3183">3 183</b><span>{A['s3']}</span></div>
+  <div class="stat"><b data-count="4">4</b><span>{A['s4']}</span></div>
+</div></section>
+<section class="section soft"><div class="wrap">
+  <h2 class="h2 center">{A['values']}</h2>
+  <div class="ab-vals">{mvv}</div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2 class="h2 center">{A['tl']}</h2><p class="lead center" style="margin-top:12px">{A['tl_l']}</p>
+  <ol class="tl">{tl}</ol>
+  <details class="ab-more"><summary>{A['full']}</summary><div class="prose">{prose(hist)}</div></details>
+</div></section>
+<section class="section soft"><div class="wrap">
+  <h2 class="h2 center">{A['gal']}</h2>
+  <div class="ab-gal">{gal}</div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2 class="h2 center">{t['indicators']}</h2><p class="lead center" style="margin-top:12px">{A['ind_l']}</p>
+  <div class="ab-ind">
+    <div class="ab-chart rv"><h3>{A['total']}</h3><div class="ab-bars">{bars}</div></div>
+    <div class="rv">{tbl}</div>
+  </div>
+</div></section>
+<section class="section soft"><div class="wrap ab-cta">
+  <h2 class="h2">{A['cta_h']}</h2><p class="lead">{A['cta_l']}</p>
+  <div class="btns" style="justify-content:center"><a class="btn" href="hospitalization.html">{A['cta_b']}</a><a class="btn ghost" href="contacts.html">{t['contacts']} ›</a></div>
+</div></section>
+<dialog class="lb" aria-label="{A['gal']}"><button class="pm-close" type="button" aria-label="×">×</button><img alt=""></dialog>'''
     files['about'] = (t['about'], about)
 
     # departments
