@@ -291,7 +291,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 <link rel="alternate" hreflang="{'ru' if lang == 'kk' else 'kk'}" href="{other}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css?v=18">
+<link rel="stylesheet" href="{root}assets/style.css?v=19">
 <script>try{{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y')}}catch(e){{}}</script>
 </head>
 <body>
@@ -311,7 +311,7 @@ def layout(lang, slug, title, body, depth=0, alt_slug=None):
 {linksblock}
 {mapblock}
 {foot}
-<script src="{root}assets/app.js?v=12"></script>
+<script src="{root}assets/app.js?v=13"></script>
 </body>
 </html>'''
 
@@ -513,9 +513,9 @@ def prices_page(lang, t):
         bed_l='Емдеу, оңалту және тамақ' if kk else 'Восстановительное лечение и реабилитация',
         acc='Күтушінің тұруы' if kk else 'Проживание сопровождающего', acc2='Күтушінің тамағы' if kk else 'Питание сопровождающего',
         per_day='тәулігіне' if kk else 'в сутки',
-        search='Қызметті іздеу, мысалы: массаж' if kk else 'Найти услугу, например: массаж',
+        search='Іздеу: массаж, укол, тізе, тұз бөлмесі…' if kk else 'Поиск: массаж спины, укол, колено, соляная…',
         all='Барлығы' if kk else 'Все',
-        none='Ештеңе табылмады. Басқа сөзді көріңіз.' if kk else 'Ничего не нашлось. Попробуйте другое слово.',
+        none='Ештеңе табылмады. Басқа сөзді көріңіз немесе қоңырау шалыңыз: 8 (7262) 46-43-66' if kk else 'Ничего не нашлось. Попробуйте другое слово или позвоните: 8 (7262) 46-43-66',
         ask='Бағасын нақтылаңыз' if kk else 'Цену уточняйте',
         approved='Бас дәрігер 2026 жылғы 18 тамызда бекіткен.' if kk else 'Утверждено главным врачом 18 августа 2026 года.',
         scans='Түпнұсқа прейскурант (сканерленген)' if kk else 'Оригинал прейскуранта (сканы)',
@@ -546,6 +546,7 @@ def prices_page(lang, t):
 <section class="wrap pr-tools">
   <label class="pr-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="{X['search']}" aria-label="{X['search']}" data-pr-q></label>
   <div class="pr-chips" role="group">{chips}</div>
+  <p class="pr-found" hidden aria-live="polite" data-l1="{'Табылды:' if kk else 'Найдено:'}" data-l2="{'іздедік' if kk else 'искали'}"></p>
 </section>
 <div class="wrap pr-body">{"".join(secs)}<p class="pr-none" hidden>{X['none']}</p>
   <div class="pr-foot"><p class="muted">{X['approved']} {X['q']}: <a href="tel:{PHONE_TEL}">{PHONE}</a></p>

@@ -77,20 +77,75 @@
   document.addEventListener('click',function(e){var a=e.target.closest('[data-lb]');if(!a)return;e.preventDefault();im.src=a.getAttribute('href');im.alt=(a.querySelector('img')||{}).alt||'';lb.showModal?lb.showModal():lb.setAttribute('open','');});
   lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.pm-close'))lb.close();});
 })();
-/* прейскурант: поиск и фильтр */
+/* прейскурант: умный поиск — опечатки, раскладка, синонимы, подсветка */
 (function(){
   var q=document.querySelector('[data-pr-q]');if(!q)return;
-  var secs=document.querySelectorAll('.pr-sec'),chips=document.querySelectorAll('.pr-chip'),none=document.querySelector('.pr-none'),cat='';
-  function apply(){
-    var v=q.value.trim().toLowerCase(),any=false;
-    secs.forEach(function(s){
-      var vis=0,okCat=!cat||s.dataset.cat===cat;
-      s.querySelectorAll('.pr-row').forEach(function(r){var m=okCat&&(!v||r.dataset.q.indexOf(v)>-1);r.hidden=!m;if(m)vis++;});
-      s.hidden=!vis;if(vis)any=true;
+  var secs=document.querySelectorAll('.pr-sec'),chips=document.querySelectorAll('.pr-chip'),none=document.querySelector('.pr-none'),cnt=document.querySelector('.pr-found'),cat='';
+  var KZ={'ә':'а','і':'и','ң':'н','ғ':'г','ү':'у','ұ':'у','қ':'к','ө':'о','һ':'х','ё':'е','й':'и'};
+  function norm(s){return s.toLowerCase().replace(/[әіңғүұқөһёй]/g,function(c){return KZ[c];}).replace(/[«»"()\-–—,.:;!?]/g,' ').replace(/\s+/g,' ').trim();}
+  var EN="qwertyuiop[]asdfghjkl;'zxcvbnm,.`",RU="йцукенгшщзхъфывапролджэячсмитьбюё";
+  function layout(s){var o='';for(var i=0;i<s.length;i++){var k=EN.indexOf(s[i]);o+=k>-1?RU[k]:s[i];}return o;}
+  var SYN={
+    'укол':'инъекц','уколы':'инъекц','инекц':'инъекц','капельниц':'капельн','систем':'капельн',
+    'лфк':'кинезотерап','едш':'кинезотерап','физкультур':'кинезотерап','гимнастик':'кинезотерап',
+    'иглы':'акупунктур','иглоукалыв':'акупунктур','игла':'акупунктур','ине':'акупунктур',
+    'соль':'галотерап','соляная':'галотерап','солевая':'галотерап','тұз':'галотерап','туз':'галотерап','пещер':'галотерап',
+    'спина':'позвоночн','спины':'позвоночн','омыртк':'омыртк','поясниц':'пояснич','шея':'ше','шеи':'ше',
+    'нога':'нижн','ноги':'нижн','ног':'нижн','аяк':'аяк','колено':'коленн','колени':'коленн','рука':'верхн','руки':'верхн','руку':'верхн',
+    'стопа':'стоп','ступн':'стоп','голова':'голов','головы':'голов','живот':'брюшн','пресс':'брюшн','плечо':'плечев','плечи':'плечев','локоть':'локтев','кисть':'кист',
+    'ребенок':'дет','ребенка':'дет','детский':'дет','малыш':'дет','бала':'бала','балалар':'бала',
+    'врач':'консультац','доктор':'консультац','прием':'консультац','кенес':'кенес','дарiгер':'дариге',
+    'речь':'логопед','логопед':'логопед','дефектолог':'логопед','психотерап':'психолог',
+    'душ':'душ','ванна':'ванн','ванны':'ванн','вода':'душ','бассейн':'подводн',
+    'кислород':'кислород','коктель':'коктейл','ингалятор':'ингаляц',
+    'магнит':'магнит','лазер':'лазер','ток':'ток','токи':'ток','электро':'электр','узи':'ультразвук','увч':'увч',
+    'тренажер':'механотерап','тренажеры':'механотерап',
+    'питание':'питан','еда':'питан','кушать':'питан','завтрак':'завтрак','обед':'обед','ужин':'ужин',
+    'проживан':'проживан','жилье':'проживан','койка':'койк','сопровожд':'сопровожд','мама':'сопровожд','мать':'сопровожд','уход':'сопровожд',
+    'парафин':'парафин','грязь':'парафин','озокерит':'парафин',
+    'массаж':'массаж','масаж':'массаж','масса':'массаж'
+  };
+  function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;
+    for(i=1;i<=a.length;i++){var c=[i],m=i;for(j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<m)m=c[j];}if(m>max)return max+1;p=c;}return p[b.length];}
+  var FUZZY=false;
+  function tokMatch(t,words){
+    var alts=[t];if(SYN[t])alts.push(SYN[t]);
+    for(var k in SYN){if(k.length>=4&&t.indexOf(k)===0&&t.length-k.length<=2&&alts.indexOf(SYN[k])<0)alts.push(SYN[k]);}
+    var hit=[];
+    words.forEach(function(w,wi){
+      for(var i=0;i<alts.length;i++){var a=alts[i];if(w.indexOf(a)===0||(a.length>=4&&w.indexOf(a)>-1)){hit.push(wi);return;}}
+      if(FUZZY&&t.length>=4&&w.length>=4){var tol=t.length>=7?2:1;
+        if(lev(t,w.slice(0,t.length),tol)<=tol||lev(t,w.slice(0,t.length+1),tol)<=tol||lev(t,w,tol)<=tol)hit.push(wi);}
     });
-    none.hidden=any;
+    return hit;
   }
-  q.addEventListener('input',function(){apply();var top=document.querySelector('.pr-body').getBoundingClientRect().top+scrollY-210;if(scrollY>top)scrollTo({top:top});});
+  var rows=[];
+  document.querySelectorAll('.pr-row').forEach(function(r){var n=r.querySelector('.pr-name');r._orig=n.textContent;r._n=n;
+    r._words=norm(r.dataset.q).split(' ');r._shown=norm(n.textContent).split(' ');rows.push(r);});
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function highlight(r,toks){
+    var parts=r._orig.split(/(\s+)/),out='';
+    parts.forEach(function(p){var w=norm(p);if(w&&toks.some(function(t){return tokMatch(t,[w]).length;}))out+='<mark class="pr-hl">'+esc(p)+'</mark>';else out+=esc(p);});
+    r._n.innerHTML=out;
+  }
+  function match(r,toks){return toks.every(function(t){return tokMatch(t,r._words).length>0;});}
+  function run(v){
+    var toks=norm(v).split(' ').filter(function(x){return x.length>0;}),n=0;
+    rows.forEach(function(r){var sec=r.closest('.pr-sec'),okCat=!cat||sec.dataset.cat===cat,m=okCat&&(!toks.length||match(r,toks));
+      r.hidden=!m;if(m){n++;if(toks.length)highlight(r,toks);else r._n.textContent=r._orig;}else r._n.textContent=r._orig;});
+    return n;
+  }
+  function apply(){
+    var v=q.value.trim();FUZZY=false;var n=run(v);
+    if(!n&&v){FUZZY=true;n=run(v);}
+    if(!n&&v&&/[a-z\[\];',.`]/i.test(v)){var alt=layout(v.toLowerCase());FUZZY=false;n=run(alt);if(!n){FUZZY=true;n=run(alt);}if(n&&cnt)cnt.dataset.alt=alt;}
+    else if(cnt)delete cnt.dataset.alt;
+    secs.forEach(function(s){s.hidden=!s.querySelector('.pr-row:not([hidden])');});
+    none.hidden=n>0;
+    if(cnt){cnt.hidden=!v;cnt.textContent=v?(cnt.dataset.l1+' '+n+(cnt.dataset.alt?' · '+cnt.dataset.l2+' «'+cnt.dataset.alt+'»':'')):'';}
+  }
+  var tmr;q.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(function(){apply();var top=document.querySelector('.pr-body').getBoundingClientRect().top+scrollY-210;if(scrollY>top)scrollTo({top:top});},120);});
+  q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';apply();}});
   chips.forEach(function(c){c.addEventListener('click',function(){cat=c.dataset.cat;chips.forEach(function(x){x.classList.toggle('on',x===c);});apply();
     var top=document.querySelector('.pr-body').getBoundingClientRect().top+scrollY-210;if(scrollY>top)scrollTo({top:top,behavior:'smooth'});});});
 })();
